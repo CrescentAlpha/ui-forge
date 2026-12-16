@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>比較表 — ui-forge サンプル</title>
+<style>:root{
+  --uiparts-surface:#ffffff;--uiparts-surface-alt:#f4f5f8;--uiparts-text:#333333;--uiparts-strong:#1a1a1a;
+  --uiparts-muted:#666666;--uiparts-border:#cccccc;--uiparts-input-border:#767676;
+  --uiparts-accent:#0017c1;--uiparts-accent2:#115a36;--uiparts-accent-bg:#e8f1fe;--uiparts-accent-border:#c5d7fb;
+  --uiparts-on-accent:#ffffff;--uiparts-warn-bg:#fbf5e0;--uiparts-warn-border:#ffe380;--uiparts-warn-text:#7a5a00;
+  --uiparts-warn-solid:#b58900;--uiparts-status-thinking:#666666;--uiparts-status-thinking-glow:#b5b5b5;
+  --uiparts-status-working:#0017c1;--uiparts-status-working-glow:#7d9bff;--uiparts-status-error:#ce0000;
+  --uiparts-shimmer-duration:1.2s;--uiparts-roll-duration:650ms;--uiparts-flip-duration:600ms;
+  --uiparts-ring-duration:600ms;--uiparts-center-count-duration:600ms;--uiparts-meter-duration:450ms;
+  --uiparts-pulse-duration:900ms;--uiparts-easing:ease-out;--uiparts-icon-duration:180ms;
+  --uiparts-font-size:15px;--uiparts-small-size:12px;--uiparts-font:"Yu Gothic","Hiragino Sans",sans-serif;
+}
+body{margin:0;background:#f8f8fb;color:#333333;font-family:"Yu Gothic","Hiragino Sans",sans-serif;line-height:1.65}
+main{max-width:960px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:24px}h2{font-size:18px;margin-top:34px}
+.small{font-size:12.5px;color:#666666}
+.partlinks{background:#ffffff;border:1px solid #cccccc;border-radius:8px;padding:10px 14px;margin:14px 0;font-size:13.5px}
+button{font:inherit}
+</style></head><body><main>
+<p><a href="../index.html">サンプル一覧へ戻る</a> ／ <a href="../tutorial.html">使い方チュートリアル</a></p>
+<h1>比較表</h1>
+<div class="partlinks"><strong>対応する部品</strong><ul><li><a href="https://github.com/CrescentAlpha/ui-forge/blob/main/src/base.css">https://github.com/CrescentAlpha/ui-forge/blob/main/src/base.css</a>（リポジトリで開く） / 相対パス <code>../../src/base.css</code></li></ul>
+<p class="small">このページの色と速さは、ページ先頭の <code>:root</code> のサンプルテーマ（呼び出し側の例）で渡しています。部品側に固定色はありません。</p></div>
+
+<h2>通常の例</h2>
+<div class="uibase uibase-tablewrap"><table class="uibase-table">
+<caption>今週と先週の比較</caption>
+<tr><th>項目</th><th class="uibase-num">今週</th><th class="uibase-num">先週</th><th>見方</th></tr>
+<tr><td>集めた件数</td><td class="uibase-num">42件</td><td class="uibase-num">39件</td><td>3件増えました。</td></tr>
+<tr><td>終わった件数</td><td class="uibase-num">30件</td><td class="uibase-num">31件</td><td>1件減りました。</td></tr>
+</table></div>
+<h2>項目が無いときの例</h2>
+<div class="uibase uibase-tablewrap"><table class="uibase-table">
+<caption>比較（項目なし）</caption>
+<tr><th>項目</th><th class="uibase-num">今週</th><th class="uibase-num">先週</th></tr>
+<tr><td colspan="3">項目はありません。</td></tr>
+</table></div>
+<p class="small">表を作る計算は呼び出し側の仕事です。部品は見た目だけを持ちます。</p>
+
+</main><link rel="stylesheet" href="../../src/base.css"></body></html>

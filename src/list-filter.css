@@ -1,0 +1,149 @@
+/* ui-forge 部品: 一覧の検索・絞り込み・節の開閉の見た目。
+   出所: 試作品の共通断片 ui-parts-shared-v1.css を部品として入れたもの。色は持ちません。 */
+/* 共通断片v1の一覧の見た目（検索・絞り込み・節の開閉）。
+   色・文字の形・間隔・枠線・動きの速さは、すべて呼び出し側が渡す変数で決まります。
+   この断片は色の値を直接持ちません。変数が渡されなければ、継承した値と透明を使います。
+   変数の名前（例：--uiparts-accent）は、呼び出し側が画面の親要素に設定します。 */
+
+/* 操作する場所 */
+.uiparts-controls{
+  background:var(--uiparts-surface,transparent);
+  border:1px solid var(--uiparts-border,currentColor);
+  border-radius:var(--uiparts-radius,8px);
+  padding:var(--uiparts-padding,14px 16px);
+  margin:var(--uiparts-gap,16px) 0;
+  font-family:var(--uiparts-font);
+  font-size:var(--uiparts-font-size);
+  color:var(--uiparts-text,inherit);
+}
+.uiparts-controls fieldset{
+  border:1px solid var(--uiparts-border,currentColor);
+  border-radius:var(--uiparts-radius,8px);
+  margin:0 0 12px;
+  padding:10px 12px;
+}
+.uiparts-controls legend{font-weight:700;color:var(--uiparts-strong,inherit);padding:0 6px}
+.uiparts-controls label{display:inline-flex;align-items:center;min-height:var(--uiparts-control-height,44px);padding:2px 6px;margin-right:16px;white-space:nowrap}
+.uiparts-controls input[type="search"],
+.uiparts-controls select{
+  font:inherit;
+  font-size:var(--uiparts-font-size,15px);
+  padding:6px 10px;
+  min-height:var(--uiparts-control-height,44px);
+  border:1px solid var(--uiparts-input-border,var(--uiparts-border,currentColor));
+  border-radius:var(--uiparts-radius,6px);
+  background:var(--uiparts-surface,transparent);
+  color:var(--uiparts-text,inherit);
+  max-width:100%;
+}
+.uiparts-controls input[type="search"]{min-width:min(320px,80vw)}
+.uiparts-controls button,
+.uiparts-chip{
+  font:inherit;
+  font-size:var(--uiparts-font-size,14px);
+  padding:6px 14px;
+  min-height:var(--uiparts-control-height,44px);
+  min-width:44px;
+  border:1px solid var(--uiparts-accent,currentColor);
+  background:var(--uiparts-surface,transparent);
+  color:var(--uiparts-accent,inherit);
+  border-radius:var(--uiparts-radius,6px);
+  cursor:pointer;
+}
+.uiparts-controls button.primary,
+.uiparts-chip.primary{
+  background:var(--uiparts-accent,transparent);
+  color:var(--uiparts-on-accent,inherit);
+}
+.uiparts-controls button:hover,
+.uiparts-chip:hover{opacity:.85}
+.uiparts-chip{display:inline-block;margin:2px 6px 2px 0}
+.uiparts-summarybar{
+  background:var(--uiparts-accent-bg,transparent);
+  border:1px solid var(--uiparts-accent-border,currentColor);
+  border-radius:var(--uiparts-radius,8px);
+  padding:10px 14px;
+  margin:10px 0;
+  font-size:var(--uiparts-font-size,14px);
+}
+.uiparts-countbar{font-weight:700;color:var(--uiparts-strong,inherit);margin:8px 0}
+.uiparts-note{font-size:var(--uiparts-small-size,12px);color:var(--uiparts-muted,inherit)}
+
+/* 一覧の節 */
+.uiparts-group{
+  background:var(--uiparts-surface,transparent);
+  border:1px solid var(--uiparts-border,currentColor);
+  border-radius:var(--uiparts-radius,8px);
+  margin:10px 0;
+}
+.uiparts-group>summary{
+  cursor:pointer;
+  padding:12px 16px;
+  font-weight:700;
+  color:var(--uiparts-strong,inherit);
+  list-style:none;
+  transition:opacity var(--uiparts-motion-duration,0s) var(--uiparts-motion-easing,ease);
+}
+.uiparts-group>summary::-webkit-details-marker{display:none}
+.uiparts-group .uiparts-cnt{
+  display:inline-block;
+  background:var(--uiparts-accent-bg,transparent);
+  color:var(--uiparts-accent,inherit);
+  border:1px solid var(--uiparts-accent-border,currentColor);
+  border-radius:var(--uiparts-radius,4px);
+  font-size:var(--uiparts-small-size,12px);
+  padding:1px 8px;
+  margin-left:8px;
+  font-weight:700;
+}
+.uiparts-group .uiparts-group-body{padding:0 16px 12px}
+.uiparts-group .uiparts-items li{margin:8px 0}
+.uiparts-item-id{
+  font-size:var(--uiparts-small-size,12px);
+  color:var(--uiparts-muted,inherit);
+  border:1px solid var(--uiparts-border,currentColor);
+  background:var(--uiparts-surface-alt,transparent);
+  border-radius:var(--uiparts-radius,4px);
+  padding:0 5px;
+  margin-left:6px;
+  white-space:nowrap;
+}
+.uiparts-item-pre{display:block;margin-top:2px}
+.uiparts-empty{
+  background:var(--uiparts-warn-bg,transparent);
+  border:1px solid var(--uiparts-warn-border,currentColor);
+  border-radius:var(--uiparts-radius,8px);
+  padding:12px 16px;
+  margin:10px 0;
+  color:var(--uiparts-warn-text,inherit);
+}
+.uiparts-empty button{
+  font:inherit;
+  font-size:var(--uiparts-font-size,14px);
+  padding:6px 14px;
+  min-height:var(--uiparts-control-height,44px);
+  border:1px solid var(--uiparts-accent,currentColor);
+  background:var(--uiparts-surface,transparent);
+  color:var(--uiparts-accent,inherit);
+  border-radius:var(--uiparts-radius,6px);
+  cursor:pointer;
+}
+
+/* 動きを止める設定：ブラウザの設定でも、呼び出し側が付けた印でも、動きを止めます。
+   状態は文字と開閉で分かるので、動きが無くても操作はその場で効きます。 */
+@media (prefers-reduced-motion: reduce){
+  .uiparts-controls,.uiparts-controls *,
+  .uiparts-group,.uiparts-group *,
+  .uiparts-summarybar,.uiparts-empty{
+    animation:none !important;
+    transition:none !important;
+    scroll-behavior:auto !important;
+  }
+}
+.uiparts-reduced-motion .uiparts-controls,
+.uiparts-reduced-motion.uiparts-controls,
+.uiparts-reduced-motion .uiparts-group,
+.uiparts-reduced-motion.uiparts-group{
+  animation:none !important;
+  transition:none !important;
+}

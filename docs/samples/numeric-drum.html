@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数値の動き — 転がる数字 — ui-forge サンプル</title>
+<style>:root{
+  --uiparts-surface:#ffffff;--uiparts-surface-alt:#f4f5f8;--uiparts-text:#333333;--uiparts-strong:#1a1a1a;
+  --uiparts-muted:#666666;--uiparts-border:#cccccc;--uiparts-input-border:#767676;
+  --uiparts-accent:#0017c1;--uiparts-accent2:#115a36;--uiparts-accent-bg:#e8f1fe;--uiparts-accent-border:#c5d7fb;
+  --uiparts-on-accent:#ffffff;--uiparts-warn-bg:#fbf5e0;--uiparts-warn-border:#ffe380;--uiparts-warn-text:#7a5a00;
+  --uiparts-warn-solid:#b58900;--uiparts-status-thinking:#666666;--uiparts-status-thinking-glow:#b5b5b5;
+  --uiparts-status-working:#0017c1;--uiparts-status-working-glow:#7d9bff;--uiparts-status-error:#ce0000;
+  --uiparts-shimmer-duration:1.2s;--uiparts-roll-duration:650ms;--uiparts-flip-duration:600ms;
+  --uiparts-ring-duration:600ms;--uiparts-center-count-duration:600ms;--uiparts-meter-duration:450ms;
+  --uiparts-pulse-duration:900ms;--uiparts-easing:ease-out;--uiparts-icon-duration:180ms;
+  --uiparts-font-size:15px;--uiparts-small-size:12px;--uiparts-font:"Yu Gothic","Hiragino Sans",sans-serif;
+}
+body{margin:0;background:#f8f8fb;color:#333333;font-family:"Yu Gothic","Hiragino Sans",sans-serif;line-height:1.65}
+main{max-width:960px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:24px}h2{font-size:18px;margin-top:34px}
+.small{font-size:12.5px;color:#666666}
+.partlinks{background:#ffffff;border:1px solid #cccccc;border-radius:8px;padding:10px 14px;margin:14px 0;font-size:13.5px}
+button{font:inherit}
+</style></head><body><main>
+<p><a href="../index.html">サンプル一覧へ戻る</a> ／ <a href="../tutorial.html">使い方チュートリアル</a></p>
+<h1>数値の動き — 転がる数字</h1>
+<div class="partlinks"><strong>対応する部品</strong><ul><li><a href="https://github.com/CrescentAlpha/ui-forge/blob/main/src/numeric.js">https://github.com/CrescentAlpha/ui-forge/blob/main/src/numeric.js</a>（リポジトリで開く） / 相対パス <code>../../src/numeric.js</code></li><li><a href="https://github.com/CrescentAlpha/ui-forge/blob/main/src/numeric.css">https://github.com/CrescentAlpha/ui-forge/blob/main/src/numeric.css</a>（リポジトリで開く） / 相対パス <code>../../src/numeric.css</code></li></ul>
+<p class="small">このページの色と速さは、ページ先頭の <code>:root</code> のサンプルテーマ（呼び出し側の例）で渡しています。部品側に固定色はありません。</p></div>
+
+<h2>転がる数字（ドラムロール）</h2>
+<div><span class="numparts-drum" id="drumDemo" data-numparts-drum data-value="23" role="img" aria-label="集めた件数 23件"></span><span class="numparts-unit">件</span></div>
+<p class="small" id="drumState" aria-live="polite">今の値：23件です。</p>
+<p><button type="button" id="drumNext">次の数値に転がす</button></p><link rel="stylesheet" href="../../src/numeric.css"><script src="../../src/numeric.js"></script><script>
+NumParts.init(document);
+var vals=[{v:"23",l:"集めた件数 23件",s:"今の値：23件です。"},{v:"1075",l:"集めた件数 1075件",s:"今の値：1075件です。"},{v:"13",l:"集めた件数 13件",s:"今の値：13件です。"}],i=0;
+document.getElementById("drumNext").addEventListener("click",function(){
+  i=(i+1)%vals.length; NumParts.setDrum(document.getElementById("drumDemo"),vals[i].v,vals[i].l);
+  document.getElementById("drumState").textContent=vals[i].s;
+});document.getElementById("npReducedBtn")&&0;</script><p><button type="button" id="npReducedBtn" aria-pressed="false">動きを止める設定を真似る</button><span class="small">端末側で「動きを少なくする」を選んだ場合も、転がりは止まり、最終形がその場で出ます。</span></p><script>document.getElementById("npReducedBtn").addEventListener("click",function(){var on=document.documentElement.classList.toggle("numparts-reduced-motion");this.setAttribute("aria-pressed",String(on));});</script>
+</main></body></html>

@@ -1,0 +1,64 @@
+/* ui-forge 部品: 静的な土台の見た目（カード・表・検索欄・開閉の節・絞り込みの置き場）。
+   出所: 最小部品ライブラリv1（dashboard-minimal-parts-library-v1.html）の部品2〜6の形。
+   色・文字・間隔・枠線はすべて呼び出し側の変数（--uiparts-*）で決まります。
+   この部品は色の値を直接持ちません。変数が渡されなければ、継承した値と透明を使います。 */
+.uibase{font-family:var(--uiparts-font);font-size:var(--uiparts-font-size);color:var(--uiparts-text,inherit);line-height:1.65}
+/* カード */
+.uibase-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:var(--uiparts-gap,12px);margin:16px 0}
+.uibase-card{background:var(--uiparts-surface,transparent);border:1px solid var(--uiparts-border,currentColor);
+  border-radius:var(--uiparts-radius,8px);padding:var(--uiparts-padding,14px 16px)}
+.uibase-card-label{font-size:var(--uiparts-small-size,12px);color:var(--uiparts-muted,inherit)}
+.uibase-card-value{font-size:28px;font-weight:700;color:var(--uiparts-accent,inherit);line-height:1.25}
+.uibase-card-note{font-size:var(--uiparts-small-size,12px);color:var(--uiparts-muted,inherit)}
+.uibase-bar{height:14px;background:var(--uiparts-surface-alt,transparent);border:1px solid var(--uiparts-border,currentColor);
+  border-radius:7px;overflow:hidden;min-width:120px;margin-top:8px}
+.uibase-bar>i{display:block;height:100%;background:var(--uiparts-accent,transparent)}
+.uibase-bar>i.uibase-bar-warn{background:var(--uiparts-warn-solid,var(--uiparts-accent,transparent))}
+/* 表（横に広がりすぎる場合は枠の中で横へ動かせます） */
+.uibase-tablewrap{overflow-x:auto;margin:10px 0}
+.uibase-table{border-collapse:collapse;width:100%;background:var(--uiparts-surface,transparent);font-size:var(--uiparts-font-size,14px)}
+.uibase-table caption{text-align:left;font-weight:700;color:var(--uiparts-strong,inherit);padding:4px 0}
+.uibase-table th,.uibase-table td{border:1px solid var(--uiparts-border,currentColor);padding:6px 10px;text-align:left;vertical-align:top}
+.uibase-table th{background:var(--uiparts-surface-alt,transparent);color:var(--uiparts-strong,inherit)}
+.uibase-table td.uibase-num,.uibase-table th.uibase-num{text-align:right;white-space:nowrap}
+.uibase-note{font-size:var(--uiparts-small-size,12px);color:var(--uiparts-muted,inherit)}
+/* 検索欄 */
+.uibase-search{background:var(--uiparts-surface,transparent);border:1px solid var(--uiparts-border,currentColor);
+  border-radius:var(--uiparts-radius,8px);padding:var(--uiparts-padding,14px 16px);margin:14px 0}
+.uibase-search input[type="search"]{font:inherit;font-size:var(--uiparts-font-size,15px);padding:7px 10px;
+  min-width:min(280px,80vw);min-height:var(--uiparts-control-height,44px);
+  border:1px solid var(--uiparts-input-border,var(--uiparts-border,currentColor));border-radius:var(--uiparts-radius,6px);
+  background:var(--uiparts-surface,transparent);color:var(--uiparts-text,inherit);max-width:100%}
+.uibase-search button,.uibase-btn{font:inherit;font-size:var(--uiparts-font-size,14px);padding:6px 14px;
+  min-height:var(--uiparts-control-height,44px);min-width:44px;
+  border:1px solid var(--uiparts-accent,currentColor);background:var(--uiparts-surface,transparent);
+  color:var(--uiparts-accent,inherit);border-radius:var(--uiparts-radius,6px);cursor:pointer}
+.uibase-search button:hover,.uibase-btn:hover{opacity:.85}
+.uibase-list{margin:6px 0;padding-left:22px}
+.uibase-list li{margin:8px 0}
+.uibase-item-pre{display:block;margin-top:2px}
+.uibase-hitinfo{background:var(--uiparts-accent-bg,transparent);border:1px solid var(--uiparts-accent-border,currentColor);
+  border-radius:var(--uiparts-radius,8px);padding:12px 16px;margin:10px 0}
+.uibase-noresult{background:var(--uiparts-warn-bg,transparent);border:1px solid var(--uiparts-warn-border,currentColor);
+  border-radius:var(--uiparts-radius,8px);padding:12px 16px;margin:10px 0;color:var(--uiparts-warn-text,inherit)}
+/* 開閉の節（開いて閉じるのはブラウザの標準の動きです） */
+.uibase-details{background:var(--uiparts-surface,transparent);border:1px solid var(--uiparts-border,currentColor);
+  border-radius:var(--uiparts-radius,8px);margin:10px 0}
+.uibase-details>summary{cursor:pointer;padding:12px 16px;font-weight:700;color:var(--uiparts-strong,inherit);
+  list-style:none;min-height:var(--uiparts-control-height,44px)}
+.uibase-details>summary::-webkit-details-marker{display:none}
+.uibase-details>summary::before{content:"\25BC ";}
+.uibase-details:not([open])>summary::before{content:"\25B6 ";}
+.uibase-details .uibase-cnt{display:inline-block;background:var(--uiparts-accent-bg,transparent);color:var(--uiparts-accent,inherit);
+  border:1px solid var(--uiparts-accent-border,currentColor);border-radius:var(--uiparts-radius,4px);
+  font-size:var(--uiparts-small-size,12px);padding:1px 8px;margin-left:8px;font-weight:700}
+.uibase-details-body{padding:0 16px 12px}
+/* 絞り込みの置き場 */
+.uibase-filter{background:var(--uiparts-surface,transparent);border:1px solid var(--uiparts-border,currentColor);
+  border-radius:var(--uiparts-radius,8px);padding:var(--uiparts-padding,14px 16px);margin:14px 0}
+.uibase-filter fieldset{border:1px solid var(--uiparts-border,currentColor);border-radius:var(--uiparts-radius,8px);margin:0 0 12px;padding:10px 12px}
+.uibase-filter legend{font-weight:700;color:var(--uiparts-strong,inherit);padding:0 6px}
+.uibase-filter label{margin-right:16px;white-space:nowrap}
+.uibase-filter select{font:inherit;font-size:var(--uiparts-font-size,15px);padding:6px 10px;max-width:100%;
+  min-height:var(--uiparts-control-height,44px);border:1px solid var(--uiparts-input-border,var(--uiparts-border,currentColor));
+  border-radius:var(--uiparts-radius,6px);background:var(--uiparts-surface,transparent);color:var(--uiparts-text,inherit)}

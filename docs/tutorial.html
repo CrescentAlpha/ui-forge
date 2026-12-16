@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>使い方チュートリアル — ui-forge</title>
+<style>
+:root{--uiparts-surface:#ffffff;--uiparts-text:#333333;--uiparts-strong:#1a1a1a;--uiparts-border:#cccccc;--uiparts-accent:#0017c1}
+body{margin:0;background:#f8f8fb;color:#333333;font-family:"Yu Gothic","Hiragino Sans",sans-serif;line-height:1.7}
+main{max-width:960px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:24px}h2{font-size:18px;margin-top:36px;border-bottom:2px solid #0017c1;padding-bottom:4px}
+h3{font-size:16px;margin-top:24px}
+pre{background:#ffffff;border:1px solid #cccccc;border-radius:8px;padding:12px 16px;font-size:12.5px;overflow-x:auto}
+code{background:#f4f5f8;border-radius:3px;padding:0 4px;font-size:13px}
+table{border-collapse:collapse;background:#fff;width:100%}
+th,td{border:1px solid #cccccc;padding:6px 10px;text-align:left;vertical-align:top;font-size:14px}
+.small{font-size:12.5px;color:#666666}
+</style></head><body><main>
+<p><a href="index.html">サンプル一覧へ戻る</a></p>
+<h1>使い方チュートリアル</h1>
+<p>部品は、色を持ちません。色・文字・間隔・動きの速さは、使う側（呼び出し側）がテーマとして渡します。この文書の各説明から、対応する動作サンプルへ辿れます。</p>
+
+<h2>1. 導入（部品の入れ方と最小の例）</h2>
+<p>部品は単独のファイルです。使う部品のCSSとJSを、画面のHTMLに1回ずつ置きます。置く順序は、HTMLの後にCSS（<code>&lt;link&gt;</code>）、最後にJS（<code>&lt;script&gt;</code>）です。外部の読み込み先は要りません。</p>
+<pre>&lt;link rel="stylesheet" href="src/base.css"&gt;
+&lt;link rel="stylesheet" href="src/numeric.css"&gt; （使う部品だけ）
+…部品のHTML…
+&lt;script src="src/numeric.js"&gt;&lt;/script&gt;</pre>
+<p>最小の例として、開閉の節（JS不要）と転がる数字を組み合わせます。</p>
+<pre>&lt;details class="uibase-details"&gt;
+  &lt;summary&gt;節の見出し&lt;span class="uibase-cnt"&gt;2件&lt;/span&gt;&lt;/summary&gt;
+  &lt;div class="uibase-details-body"&gt;中身です。&lt;/div&gt;
+&lt;/details&gt;
+
+&lt;span class="numparts-drum" data-numparts-drum data-value="23"
+      role="img" aria-label="集めた件数 23件"&gt;&lt;/span&gt;
+&lt;script src="src/numeric.js"&gt;&lt;/script&gt;
+&lt;script&gt;NumParts.init(document);&lt;/script&gt;</pre>
+<p>動く例: <a href="samples/list-filter.html">検索・絞り込み・開閉の連動</a>、<a href="samples/numeric-drum.html">数値の動き — 転がる数字</a></p>
+
+<h2>2. テーマの注入方法</h2>
+<p>テーマは、画面の親要素にCSS変数を置く形で渡します。部品は変数だけを見ます。</p>
+<pre>:root{
+  --uiparts-accent:#0017c1;        /* 強調色 */
+  --uiparts-text:#333333;          /* 文字色 */
+  --uiparts-border:#cccccc;        /* 枠線の色 */
+  --uiparts-font-size:15px;        /* 文字の大きさ */
+  --uiparts-roll-duration:650ms;   /* 動きの速さ */
+}</pre>
+<table>
+<tr><th>変数の種類</th><th>例</th><th>変数が無いとき</th></tr>
+<tr><td>色</td><td><code>--uiparts-accent</code> など</td><td>透明、継承した色、または今の文字色</td></tr>
+<tr><td>速さ</td><td><code>--uiparts-roll-duration</code> など</td><td>移り変わりはしません（その場で最終形になります）</td></tr>
+<tr><td>文字・間隔</td><td><code>--uiparts-font-size</code>、<code>--uiparts-gap</code> など</td><td>継承した値、または部品ごとの控えめな大きさ</td></tr>
+</table>
+<p>既定値は、色の固定値ではありません。変数が渡されたときだけ、部品はその値で表示されます（速さの変数が無いときは、動きはしません）。テーマを替えても、部品のHTML・JS・CSSは変わりません。</p>
+<p>動く例: <a href="samples/theme-palette.html">テーマのパレット切替え</a></p>
+
+<h2>3. 部品ごとの使い方</h2>
+
+<h3>3.1 状態表示（考え中・作業中・完了・失敗）</h3>
+<p>渡すもの: 状態の行・文の置き場（必須）、8マスの表示・静止文字・補足文・参考表示・読み直しボタン（省略可）、文面（<code>texts</code>）、段階の並び（<code>steps</code>、各段階に <code>phase</code> と <code>label</code> と、実際の処理 <code>run(ctx)</code>）、完了後の1行（<code>doneLine</code>）。</p>
+<p>動き: 段階の順に、考え中・作業中の表示と一緒に <code>run</code> を実行します。終わると「担当 · 対象 · 所要時間」の1行になります。色は <code>--uiparts-status-*</code> の変数で渡し、光の速さは <code>--uiparts-shimmer-duration</code> で渡します。</p>
+<p>動く例: <a href="samples/status.html">状態表示のサンプル</a></p>
+
+<h3>3.2 検索・絞り込み・開閉の連動</h3>
+<p>渡すもの: 一覧の置き場、検索の入力欄、種類の選択、条件の要約と件数の置き場、および一覧の中身（節ごとの識別子・見出し・種類・項目の文字を <code>model</code> で渡すか、既にある画面の要素）。</p>
+<p>動き: 検索の文字か種類の指定がある間は、一致した項目がある節を開きます。両方を外すと、普段の開閉状態に戻ります。範囲を変えると種類の指定は自動で外れます（検索の文字は残ります）。絞り込んでも、画面の上の数字は計算し直しません。選択結果は、項目の識別子の組で返ります（<code>visibleItemKeys()</code>）。</p>
+<p>動く例: <a href="samples/list-filter.html">検索・絞り込み・開閉の連動のサンプル</a></p>
+
+<h3>3.3 静的な土台（進捗カード・比較表・検索欄・開閉の節）</h3>
+<p>渡すもの: カードの名前・値・説明、表の行と列の文字、検索欄の置き場。数値の計算や表の組み立ては呼び出し側の仕事で、部品は見た目だけを持ちます。色は <code>--uiparts-*</code> の変数で渡します。</p>
+<p>動く例: <a href="samples/cards.html">進捗カード</a>、<a href="samples/table.html">比較表</a></p>
+
+<h3>3.4 数値の動き（転がる数字・反転する数字・進捗リング・横棒メーター）</h3>
+<p>渡すもの: 値を入れた要素（<code>data-numparts-drum</code> など）と、読み上げ用の文。値はプログラムから <code>NumParts.setDrum(el, "1075", "説明文")</code> のように渡します。速さは <code>--uiparts-roll-duration</code> などの変数で渡します。</p>
+<p>動き: 増分が大きいときは、決めた時間の中で終わるよう歩幅を調整します。リングは円弧と中央の数で、メーターは幅と読み上げ用の値（<code>aria-valuenow</code>）で進み具合を示します。</p>
+<p>動く例: <a href="samples/numeric-drum.html">転がる数字</a>、<a href="samples/numeric-flip.html">反転する数字</a>、<a href="samples/numeric-ring.html">進捗リング</a>、<a href="samples/numeric-meter.html">横棒メーター</a></p>
+
+<h3>3.5 テーマのパレット</h3>
+<p>渡すもの: パレットごとの変数の組（呼び出し側のデータ）。切替えは、親要素の変数を差し替えるだけです。部品側の変更は要りません。</p>
+<p>動く例: <a href="samples/theme-palette.html">テーマのパレット切替え</a></p>
+
+<h3>3.6 アイコンの変形</h3>
+<p>渡すもの: 切り替える印の形（再生と一時停止、点と完了の印）。速さは <code>--uiparts-icon-duration</code> で渡します。状態は、形の違いでも分かるようにしてください（色だけに頼らない）。</p>
+<p>動く例: <a href="samples/icons.html">アイコンの変形</a></p>
+
+<h2>4. 動きを止める設定での扱い</h2>
+<p>ブラウザや端末で「動きを少なくする」（<code>prefers-reduced-motion</code>）を選んでいる場合、部品は次のように振る舞います。</p>
+<ul>
+<li>転がり・反転・弧の移り変わり・光の流れ・点滅は止まり、最終形がその場で出ます。</li>
+<li>状態は、文字と形で分かります（動きが無くても操作はその場で効きます）。</li>
+<li>表示の途中でこの設定を変えた場合も、部品は追随します。</li>
+</ul>
+<p>各サンプルには「動きを止める設定を真似る」ボタンがあり、この扱いを確認できます。</p>
+<p>動く例: <a href="samples/status.html">状態表示</a>、<a href="samples/numeric-drum.html">転がる数字</a>、<a href="samples/icons.html">アイコンの変形</a> など（各サンプルのボタン）</p>
+
+<h2>5. 公開の形</h2>
+<p>サンプル集は静的なHTMLのまま公開できる構成です（<code>docs/</code> の下に置き、<code>docs/index.html</code> が入口です）。公開の設定手順と、非公開リポジトリでの判断材料は <a href="PUBLISHING.md">PUBLISHING.md</a> にまとめています。</p>
+</main></body></html>

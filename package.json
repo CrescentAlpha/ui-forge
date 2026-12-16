@@ -1,0 +1,24 @@
+{
+  "name": "ui-forge",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Generic UI parts with caller-injected theme (static base parts and animated numeric/status parts)",
+  "type": "module",
+  "exports": {
+    "./list-filter": "./src/list-filter.js",
+    "./list-filter.css": "./src/list-filter.css",
+    "./base.css": "./src/base.css",
+    "./numeric": "./src/numeric.js",
+    "./numeric.css": "./src/numeric.css",
+    "./status": "./src/status.js",
+    "./status.css": "./src/status.css",
+    "./icons.css": "./src/icons.css"
+  },
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}
