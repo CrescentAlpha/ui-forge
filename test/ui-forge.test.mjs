@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
@@ -96,6 +96,29 @@ test("見本に失敗・読み込み中・空の区別・数値の端の値が�
   const tutorial = read("docs/tutorial.html");
   for (const word of ["データが無い場合", "検索結果が無い場合", "読み込み中", "失敗した場合", "印刷時", "押せない状態"]) {
     assert.ok(tutorial.includes(word), `チュートリアルに ${word} の案内がありません`);
+  }
+});
+
+test("公開用複製 docs/src/ が原本 src/ と一致すること", () => {
+  const srcNames = readdirSync(join(ROOT, "src")).sort();
+  const docNames = readdirSync(join(ROOT, "docs", "src")).sort();
+  assert.deepEqual(docNames, srcNames, "docs/src/ のファイル一覧が src/ と一致しません（npm run sync:docs-parts を実行してください）");
+  for (const name of srcNames) {
+    assert.equal(read(`docs/src/${name}`), read(`src/${name}`), `docs/src/${name} が src/${name} と一致しません`);
+  }
+});
+
+test("サンプルの読み込み参照が公開範囲（docs/）内に収まること", () => {
+  const docsDir = join(ROOT, "docs");
+  for (const page of ["status", "list-filter", "cards", "table", "numeric-drum", "numeric-flip", "numeric-ring", "numeric-meter", "theme-palette", "icons"]) {
+    const body = read(`docs/samples/${page}.html`);
+    const refs = [...body.matchAll(/<(?:link|script)\b[^>]*?(?:href|src)="([^"]+)"/g)].map((m) => m[1]);
+    assert.ok(refs.length > 0, `${page} が部品を読み込んでいません`);
+    for (const ref of refs) {
+      const target = join(ROOT, "docs", "samples", ref);
+      assert.ok(target.startsWith(docsDir), `${page} の参照 ${ref} が公開範囲（docs/）の外を指しています`);
+      assert.ok(existsSync(target), `${page} の参照 ${ref} の実体がありません`);
+    }
   }
 });
 
