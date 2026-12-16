@@ -23,7 +23,7 @@ button{font:inherit}
 </style></head><body><main>
 <p><a href="../index.html">サンプル一覧へ戻る</a> ／ <a href="../tutorial.html">使い方チュートリアル</a></p>
 <h1>状態表示（考え中・作業中・完了・失敗）</h1>
-<div class="partlinks"><strong>対応する部品</strong><ul><li><a href="https://github.com/CrescentAlpha/ui-forge/blob/main/src/status.js">https://github.com/CrescentAlpha/ui-forge/blob/main/src/status.js</a>（リポジトリで開く） / 相対パス <code>../../src/status.js</code></li><li><a href="https://github.com/CrescentAlpha/ui-forge/blob/main/src/status.css">https://github.com/CrescentAlpha/ui-forge/blob/main/src/status.css</a>（リポジトリで開く） / 相対パス <code>../../src/status.css</code></li></ul>
+<div class="partlinks"><strong>対応する部品</strong><ul><li><a href="https://github.com/CrescentAlpha/ui-forge/blob/main/src/status.js">https://github.com/CrescentAlpha/ui-forge/blob/main/src/status.js</a>（リポジトリで開く） / 相対パス <code>../src/status.js</code></li><li><a href="https://github.com/CrescentAlpha/ui-forge/blob/main/src/status.css">https://github.com/CrescentAlpha/ui-forge/blob/main/src/status.css</a>（リポジトリで開く） / 相対パス <code>../src/status.css</code></li></ul>
 <p class="small">このページの色と速さは、ページ先頭の <code>:root</code> のサンプルテーマ（呼び出し側の例）で渡しています。部品側に固定色はありません。</p></div>
 
 <h2>動く例（考え中→作業中→完了）</h2>
@@ -52,8 +52,8 @@ button{font:inherit}
 <p class="small">印刷時は光の流れを止め、状態の文字をそのまま読める色に戻します。</p>
 
 </main>
-<link rel="stylesheet" href="../../src/status.css">
-<script src="../../src/status.js"></script>
+<link rel="stylesheet" href="../src/status.css">
+<script src="../src/status.js"></script>
 <script>
 var st = UIStatus.createStatus({
   line:"stLine", text:"stText", octant:"stOct", staticGlyph:"stStatic", detail:"stDetail", refreshButton:"stBtn",

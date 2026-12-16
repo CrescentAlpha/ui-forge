@@ -23,14 +23,14 @@ button{font:inherit}
 </style></head><body><main>
 <p><a href="../index.html">サンプル一覧へ戻る</a> ／ <a href="../tutorial.html">使い方チュートリアル</a></p>
 <h1>数値の動き — 反転する数字</h1>
-<div class="partlinks"><strong>対応する部品</strong><ul><li><a href="https://github.com/CrescentAlpha/ui-forge/blob/main/src/numeric.js">https://github.com/CrescentAlpha/ui-forge/blob/main/src/numeric.js</a>（リポジトリで開く） / 相対パス <code>../../src/numeric.js</code></li><li><a href="https://github.com/CrescentAlpha/ui-forge/blob/main/src/numeric.css">https://github.com/CrescentAlpha/ui-forge/blob/main/src/numeric.css</a>（リポジトリで開く） / 相対パス <code>../../src/numeric.css</code></li></ul>
+<div class="partlinks"><strong>対応する部品</strong><ul><li><a href="https://github.com/CrescentAlpha/ui-forge/blob/main/src/numeric.js">https://github.com/CrescentAlpha/ui-forge/blob/main/src/numeric.js</a>（リポジトリで開く） / 相対パス <code>../src/numeric.js</code></li><li><a href="https://github.com/CrescentAlpha/ui-forge/blob/main/src/numeric.css">https://github.com/CrescentAlpha/ui-forge/blob/main/src/numeric.css</a>（リポジトリで開く） / 相対パス <code>../src/numeric.css</code></li></ul>
 <p class="small">このページの色と速さは、ページ先頭の <code>:root</code> のサンプルテーマ（呼び出し側の例）で渡しています。部品側に固定色はありません。</p></div>
 
 <h2>反転する数字（フリップ表示）</h2>
 <p class="small" aria-busy="true">読み込み中の例：数字はまだ表示されていません。端の値として、0件も1桁で表示します（下のボタンで切り替えられます）。印刷は、反転が最後の数字に落ち着いてから行ってください。</p>
 <div><span class="numparts-flip" id="flipDemo" data-numparts-flip data-value="10" role="img" aria-label="直近の件数 10件"></span><span class="numparts-unit">件</span></div>
 <p class="small" id="flipState" aria-live="polite">今の値：10件です。</p>
-<p><button type="button" id="flipNext">次の数値に反転させる</button></p><link rel="stylesheet" href="../../src/numeric.css"><script src="../../src/numeric.js"></script><script>
+<p><button type="button" id="flipNext">次の数値に反転させる</button></p><link rel="stylesheet" href="../src/numeric.css"><script src="../src/numeric.js"></script><script>
 NumParts.init(document);
 var vals=[{v:"10",l:"直近の件数 10件",s:"今の値：10件です。"},{v:"1",l:"直近の件数 1件",s:"今の値：1件です。"},{v:"34",l:"直近の件数 34件",s:"今の値：34件です。"},{v:"0",l:"直近の件数 0件",s:"今の値：0件です。0件も1桁で表示されます。"}],i=0;
 document.getElementById("flipNext").addEventListener("click",function(){

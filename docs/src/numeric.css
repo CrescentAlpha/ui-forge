@@ -1,0 +1,87 @@
+/* ui-forge 部品: 数値の動き（転がる数字・反転する数字・進捗の円弧・横棒）。
+   出所: 統合デモv8（dashboard-integrated-demo-v8.html）の「共通断片として切り出せる範囲」のCSS。
+   色は --uiparts-* / --numparts-* のCSS変数で呼び出し側が渡します。この部品は色の値を直接持ちません。
+   速さも変数で渡します。変数が無ければ移り変わりはしません（その場で最終形になります）。 */
+     切り出すときは、この範囲のCSSと、末尾の NumParts のスクリプト範囲を一緒に持っていきます。
+     色と速さは固定値を持たず、次の変数で呼び出し側が渡します。
+       色: --numparts-accent / --numparts-accent-bg / --numparts-accent-border /
+           --numparts-border / --numparts-text / --numparts-muted / --numparts-track
+       速さ: --numparts-roll-duration / --numparts-flip-duration / --numparts-ring-duration
+     変数が無い場合は、画面側のテーマ変数（--blue など）に寄せます。それも無ければ継承値と透明を使います。
+     文字は端末の文字設定に寄せ（親要素のフォントを継承し）、外のフォントは使いません。
+     --- 転がる数字（ドラムロール） --- */
+  .numparts-panel .numparts-row{border-top:1px solid var(--numparts-border,var(--uiparts-border,currentColor));padding:14px 0}
+  .numparts-panel .numparts-row:first-of-type{border-top:none}
+  .numparts-panel .numparts-row h3{margin-top:2px}
+  .numparts-unit{font-size:15px;color:var(--numparts-muted,var(--uiparts-muted,inherit));margin-left:6px;font-weight:400}
+  .numparts-drum{display:inline-flex;align-items:flex-start;font-size:42px;font-weight:700;line-height:1;color:var(--numparts-accent,var(--uiparts-accent,inherit));font-variant-numeric:tabular-nums}
+  .numparts-drum-window{display:inline-block;height:1em;overflow:hidden}
+  .numparts-drum-strip{display:flex;flex-direction:column;transition:transform var(--numparts-roll-duration,var(--uiparts-roll-duration,0s)) var(--numparts-easing,var(--uiparts-easing,ease-out))}
+  .numparts-drum-strip>span{display:block;height:1em;line-height:1em;text-align:center;min-width:.62em}
+  /* --- 反転する数字（フリップクロック） --- */
+  .numparts-flip{display:inline-flex;gap:6px;font-size:42px;font-weight:700;line-height:1;color:var(--numparts-on-accent,var(--uiparts-on-accent,inherit));font-variant-numeric:tabular-nums}
+  .numparts-flipdigit{position:relative;width:.78em;height:1em;perspective:420px}
+  .numparts-flip-half,.numparts-flip-leaf{position:absolute;left:0;width:100%;height:50%;overflow:hidden;background:var(--numparts-accent,var(--uiparts-accent,transparent));border:1px solid var(--numparts-accent-border,var(--uiparts-accent-border,currentColor))}
+  .numparts-flip-top,.numparts-flip-leaf-old{top:0;border-radius:8px 8px 0 0;border-bottom:none}
+  .numparts-flip-bottom{bottom:0;border-radius:0 0 8px 8px;border-top:none}
+  .numparts-flip-leaf-new{bottom:0;border-radius:0 0 8px 8px;border-top:none;transform:rotateX(90deg);transform-origin:50% 0;backface-visibility:hidden;z-index:3}
+  .numparts-flip-leaf-old{transform-origin:50% 100%;backface-visibility:hidden;z-index:3}
+  .numparts-flip-half{z-index:1}
+  .numparts-flip-leaf{visibility:hidden}
+  .numparts-flipdigit.is-flipping .numparts-flip-leaf{visibility:visible}
+  .numparts-flipdigit.is-flipping .numparts-flip-leaf-old{animation:numparts-flip-down var(--numparts-flip-duration,var(--uiparts-flip-duration,0s)) ease-in forwards;animation-timing-function:var(--numparts-easing,var(--uiparts-easing,ease-in))}
+  .numparts-flipdigit.is-flipping .numparts-flip-leaf-new{animation:numparts-flip-up var(--numparts-flip-duration,var(--uiparts-flip-duration,0s)) ease-out forwards;animation-delay:calc(var(--numparts-flip-duration,var(--uiparts-flip-duration,0s)) / 2);animation-timing-function:var(--numparts-easing,var(--uiparts-easing,ease-out))}
+  .numparts-flip-num{display:block;height:200%;line-height:1em;text-align:center}
+  .numparts-flip-bottom .numparts-flip-num,.numparts-flip-leaf-new .numparts-flip-num{transform:translateY(-50%)}
+  @keyframes numparts-flip-down{from{transform:rotateX(0deg)}to{transform:rotateX(-90deg)}}
+  @keyframes numparts-flip-up{from{transform:rotateX(90deg)}to{transform:rotateX(0deg)}}
+  /* --- 進捗リング（回る円弧）：割合の変数を登録し、conic-gradient の扇形を追従させます。
+     @property に対応していないブラウザでは、弧は段階的に切り替わります（中心の数字は数えます）。 --- */
+  @property --numparts-percent{
+    syntax:"<percentage>";
+    inherits:false;
+    initial-value:0%;
+  }
+  .numparts-ringwrap{position:relative;width:148px;height:148px;display:inline-block}
+  .numparts-ring-disc{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from -90deg,var(--numparts-accent,var(--uiparts-accent,transparent)) 0 var(--numparts-percent),var(--numparts-track,var(--uiparts-border,transparent)) var(--numparts-percent) 100%);transition:--numparts-percent var(--numparts-ring-duration,var(--uiparts-ring-duration,0s)) var(--numparts-easing,var(--uiparts-easing,ease-out))}
+  .numparts-ring-disc::after{content:"";position:absolute;inset:17%;border-radius:50%;background:var(--numparts-surface,var(--uiparts-surface,transparent))}
+  .numparts-ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+  .numparts-ring-center-value{font-size:32px;font-weight:700;line-height:1.2;color:var(--numparts-accent,var(--uiparts-accent,inherit));font-variant-numeric:tabular-nums}
+  .numparts-ring-center-label{font-size:12px;color:var(--numparts-muted,var(--uiparts-muted,inherit))}
+  /* --- 横棒メーターと、更新時の光り --- */
+  .numparts-meter{display:block;height:16px;background:var(--numparts-track,var(--uiparts-border,transparent));border:1px solid var(--numparts-border,var(--uiparts-border,currentColor));border-radius:8px;overflow:hidden;max-width:480px}
+  .numparts-meter-fill{display:block;height:100%;background:linear-gradient(90deg,var(--numparts-accent,var(--uiparts-accent,transparent)),var(--numparts-accent2,var(--uiparts-accent2,transparent)));transition:width var(--numparts-meter-duration,var(--uiparts-meter-duration,0s)) var(--numparts-easing,var(--uiparts-easing,ease-out))}
+  .numparts-elapsed{margin-top:10px}
+  .numparts-pulse{animation:numparts-pulse var(--numparts-pulse-duration,var(--uiparts-pulse-duration,0s)) var(--numparts-easing,var(--uiparts-easing,ease-out))}
+  @keyframes numparts-pulse{
+    0%{transform:scale(1);box-shadow:0 0 0 0 color-mix(in srgb,var(--numparts-accent,var(--blue)) 55%,transparent)}
+    35%{transform:scale(1.025);box-shadow:0 0 0 6px color-mix(in srgb,var(--numparts-accent,var(--blue)) 35%,transparent)}
+    100%{transform:scale(1);box-shadow:0 0 0 0 transparent}
+  }
+  /* 動きを止める設定では、転がりと反転と弧の移り変わりを止めます（最終形はスクリプトがその場で置きます） */
+  @media (prefers-reduced-motion: reduce){
+    .numparts-drum-strip{transition:none!important}
+    .numparts-flipdigit .numparts-flip-leaf{animation:none!important;visibility:hidden!important}
+    .numparts-flipdigit.is-flipping .numparts-flip-leaf-old,
+    .numparts-flipdigit.is-flipping .numparts-flip-leaf-new{animation:none!important}
+    .numparts-ring-disc{transition:none!important}
+    .numparts-meter-fill{transition:none!important}
+    .numparts-pulse{animation:none!important}
+  }
+  .numparts-reduced-motion .numparts-drum-strip{transition:none!important}
+  .numparts-reduced-motion .numparts-flip-leaf{animation:none!important;visibility:hidden!important}
+  .numparts-reduced-motion .numparts-ring-disc,
+  .numparts-reduced-motion .numparts-meter-fill,
+  .numparts-reduced-motion .numparts-pulse{transition:none!important;animation:none!important}
+  /* 印刷時: 移り変わりと光りを止めます。リングの弧とメーターの棒は色をそのまま印刷します。
+     数字は、最後の値に落ち着いてから印刷してください（移り変わりの途中では前の値が見える場合があります）。 */
+  @media print{
+    .numparts-drum-strip{transition:none!important}
+    .numparts-flipdigit .numparts-flip-leaf{animation:none!important;visibility:hidden!important}
+    .numparts-flipdigit.is-flipping .numparts-flip-leaf-old,
+    .numparts-flipdigit.is-flipping .numparts-flip-leaf-new{animation:none!important}
+    .numparts-ring-disc{transition:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .numparts-meter-fill{transition:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .numparts-pulse{animation:none!important;box-shadow:none!important}
+  }
+  /* ==== 共通断片として切り出せる範囲 ここまで ==== */

@@ -23,7 +23,7 @@ button{font:inherit}
 </style></head><body><main>
 <p><a href="../index.html">サンプル一覧へ戻る</a> ／ <a href="../tutorial.html">使い方チュートリアル</a></p>
 <h1>アイコンの変形</h1>
-<div class="partlinks"><strong>対応する部品</strong><ul><li><a href="https://github.com/CrescentAlpha/ui-forge/blob/main/src/icons.css">https://github.com/CrescentAlpha/ui-forge/blob/main/src/icons.css</a>（リポジトリで開く） / 相対パス <code>../../src/icons.css</code></li></ul>
+<div class="partlinks"><strong>対応する部品</strong><ul><li><a href="https://github.com/CrescentAlpha/ui-forge/blob/main/src/icons.css">https://github.com/CrescentAlpha/ui-forge/blob/main/src/icons.css</a>（リポジトリで開く） / 相対パス <code>../src/icons.css</code></li></ul>
 <p class="small">このページの色と速さは、ページ先頭の <code>:root</code> のサンプルテーマ（呼び出し側の例）で渡しています。部品側に固定色はありません。</p></div>
 
 <p class="small">押すと、再生と一時停止、点と完了の印が切り替わります。形の移り変わりの速さもテーマ変数で渡します。端末の「動きを少なくする」設定では、移り変わりはその場の切替えになります。</p>
@@ -43,7 +43,7 @@ button{font:inherit}
 <span>再生する（押せません）</span></button>
 <span class="small">押せない状態でも、印と文字は読めます。印刷時は移り変わりを止め、最終の形をそのまま出します。</span></p>
 <p><button type="button" id="iconReducedBtn" aria-pressed="false">動きを止める設定を真似る</button></p>
-<link rel="stylesheet" href="../../src/icons.css">
+<link rel="stylesheet" href="../src/icons.css">
 <script>
 document.getElementById("playBtn").addEventListener("click",function(){
   var on=this.getAttribute("aria-pressed")==="true";

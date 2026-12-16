@@ -23,7 +23,7 @@ button{font:inherit}
 </style></head><body><main>
 <p><a href="../index.html">サンプル一覧へ戻る</a> ／ <a href="../tutorial.html">使い方チュートリアル</a></p>
 <h1>検索・絞り込み・開閉の連動</h1>
-<div class="partlinks"><strong>対応する部品</strong><ul><li><a href="https://github.com/CrescentAlpha/ui-forge/blob/main/src/list-filter.js">https://github.com/CrescentAlpha/ui-forge/blob/main/src/list-filter.js</a>（リポジトリで開く） / 相対パス <code>../../src/list-filter.js</code></li><li><a href="https://github.com/CrescentAlpha/ui-forge/blob/main/src/list-filter.css">https://github.com/CrescentAlpha/ui-forge/blob/main/src/list-filter.css</a>（リポジトリで開く） / 相対パス <code>../../src/list-filter.css</code></li><li><a href="https://github.com/CrescentAlpha/ui-forge/blob/main/src/base.css">https://github.com/CrescentAlpha/ui-forge/blob/main/src/base.css</a>（リポジトリで開く） / 相対パス <code>../../src/base.css</code></li></ul>
+<div class="partlinks"><strong>対応する部品</strong><ul><li><a href="https://github.com/CrescentAlpha/ui-forge/blob/main/src/list-filter.js">https://github.com/CrescentAlpha/ui-forge/blob/main/src/list-filter.js</a>（リポジトリで開く） / 相対パス <code>../src/list-filter.js</code></li><li><a href="https://github.com/CrescentAlpha/ui-forge/blob/main/src/list-filter.css">https://github.com/CrescentAlpha/ui-forge/blob/main/src/list-filter.css</a>（リポジトリで開く） / 相対パス <code>../src/list-filter.css</code></li><li><a href="https://github.com/CrescentAlpha/ui-forge/blob/main/src/base.css">https://github.com/CrescentAlpha/ui-forge/blob/main/src/base.css</a>（リポジトリで開く） / 相対パス <code>../src/base.css</code></li></ul>
 <p class="small">このページの色と速さは、ページ先頭の <code>:root</code> のサンプルテーマ（呼び出し側の例）で渡しています。部品側に固定色はありません。</p></div>
 
 <p class="small">検索の文字を入れるか種類を選ぶと、一致した項目がある節が開きます。条件を外すと、普段の開閉状態に戻ります。合う項目が無いときは、その旨と戻し方が出ます。下の2つ目の例は、項目が空の範囲です。架空の項目は作られません。</p>
@@ -51,7 +51,7 @@ button{font:inherit}
 <h2>項目が空の範囲の例</h2>
 <div id="lf2Controls"><p><input type="search" id="lf2Search" placeholder="空の範囲で探す"></p></div>
 <div id="lf2Summary"></div><div id="lf2Area"></div>
-<script src="../../src/list-filter.js"></script>
+<script src="../src/list-filter.js"></script>
 <script>
 UIPartsSharedV1.createListFilter({
   area:"lfArea", controlsRoot:"lfControls", searchInput:"lfSearch", kindSelect:"lfKind",
@@ -84,4 +84,4 @@ document.getElementById("lfNoMatchBtn").addEventListener("click",function(){
   document.getElementById("lfArea").scrollIntoView({block:"nearest"});
 });
 </script>
-</main><link rel="stylesheet" href="../../src/list-filter.css"></body></html>
+</main><link rel="stylesheet" href="../src/list-filter.css"></body></html>

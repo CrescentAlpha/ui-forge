@@ -1,0 +1,31 @@
+/* ui-forge 部品: 形が変わる小さなアイコン（再生と一時停止、点と完了の印、開閉の矢印）。
+   出所: 統合デモv8 のアイコン変形の試しの形を、色を呼び出し側から渡す部品にしたもの。
+   色は --uiparts-accent など呼び出し側の変数で渡します。この部品は色の値を直接持ちません。
+   形の移り変わりの速さも --uiparts-icon-duration で渡します。無いときはその場で切り替わります。
+   動きを止める設定では、移り変わりは止まり、その場で切り替わります。状態は色だけでなく印の形でも分かります。 */
+.uiicon-btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:var(--uiparts-font-size,14px);
+  padding:6px 14px;min-height:var(--uiparts-control-height,44px);min-width:44px;
+  border:1px solid var(--uiparts-accent,currentColor);background:var(--uiparts-surface,transparent);
+  color:var(--uiparts-accent,inherit);border-radius:var(--uiparts-radius,6px);cursor:pointer}
+.uiicon-btn:hover{opacity:.85}
+.uiicon-btn svg{flex:none}
+.uiicon-play-path{fill:var(--uiparts-accent,currentColor);stroke:none;transition:fill var(--uiparts-icon-duration,0s) ease}
+.uiicon-check-path{fill:none;stroke:var(--uiparts-accent2,var(--uiparts-accent,currentColor));stroke-width:6;
+  stroke-linecap:round;stroke-linejoin:round;transition:stroke-width var(--uiparts-icon-duration,0s) ease}
+.uiicon-chev{flex:none;transition:transform var(--uiparts-icon-duration,0s) ease}
+.uiicon-chev path{fill:none;stroke:var(--uiparts-accent,currentColor);stroke-width:2.5;
+  stroke-linecap:round;stroke-linejoin:round}
+details:not([open]) .uiicon-chev{transform:rotate(-90deg)}
+@media (prefers-reduced-motion: reduce){
+  .uiicon-play-path,.uiicon-check-path,.uiicon-chev{transition:none!important}
+}
+.uiicon-reduced-motion .uiicon-play-path,
+.uiicon-reduced-motion .uiicon-check-path,
+.uiicon-reduced-motion .uiicon-chev{transition:none!important}
+/* 押せない状態でも、印と文字は読める薄さに留めます */
+.uiicon-btn:disabled{opacity:.55;cursor:not-allowed}
+.uiicon-btn:disabled:hover{opacity:.55}
+/* 印刷時: 移り変わりを止め、最終の形をそのまま出します */
+@media print{
+  .uiicon-play-path,.uiicon-check-path,.uiicon-chev{transition:none!important}
+}

@@ -15,7 +15,8 @@
     "./icons.css": "./src/icons.css"
   },
   "scripts": {
-    "test": "node --test test/"
+    "test": "node --test test/",
+    "sync:docs-parts": "node scripts/sync-docs-parts.mjs"
   },
   "engines": {
     "node": ">=20"

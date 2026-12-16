@@ -23,14 +23,14 @@ button{font:inherit}
 </style></head><body><main>
 <p><a href="../index.html">サンプル一覧へ戻る</a> ／ <a href="../tutorial.html">使い方チュートリアル</a></p>
 <h1>数値の動き — 横棒メーター</h1>
-<div class="partlinks"><strong>対応する部品</strong><ul><li><a href="https://github.com/CrescentAlpha/ui-forge/blob/main/src/numeric.js">https://github.com/CrescentAlpha/ui-forge/blob/main/src/numeric.js</a>（リポジトリで開く） / 相対パス <code>../../src/numeric.js</code></li><li><a href="https://github.com/CrescentAlpha/ui-forge/blob/main/src/numeric.css">https://github.com/CrescentAlpha/ui-forge/blob/main/src/numeric.css</a>（リポジトリで開く） / 相対パス <code>../../src/numeric.css</code></li></ul>
+<div class="partlinks"><strong>対応する部品</strong><ul><li><a href="https://github.com/CrescentAlpha/ui-forge/blob/main/src/numeric.js">https://github.com/CrescentAlpha/ui-forge/blob/main/src/numeric.js</a>（リポジトリで開く） / 相対パス <code>../src/numeric.js</code></li><li><a href="https://github.com/CrescentAlpha/ui-forge/blob/main/src/numeric.css">https://github.com/CrescentAlpha/ui-forge/blob/main/src/numeric.css</a>（リポジトリで開く） / 相対パス <code>../src/numeric.css</code></li></ul>
 <p class="small">このページの色と速さは、ページ先頭の <code>:root</code> のサンプルテーマ（呼び出し側の例）で渡しています。部品側に固定色はありません。</p></div>
 
 <h2>横棒メーター</h2>
 <p class="small" aria-busy="true">読み込み中の例：値はまだ表示されていません。端の値は、0%（棒は無く、読み上げ用の値と下の文で分かります）と100%（棒がいっぱいになります）です。下のボタンで切り替えられます。100を超える値や0未満の値は、0から100の範囲に寄せて表示します。</p>
 <div class="numparts-meter" id="meterDemo" data-numparts-meter data-percent="95" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="95" aria-label="進み具合 約95%"><span class="numparts-meter-fill" id="meterFill"></span></div>
 <p class="small" id="meterState" aria-live="polite">今の値：約95%です。</p>
-<p><button type="button" id="meterNext">値を切り替える</button></p><link rel="stylesheet" href="../../src/numeric.css"><script src="../../src/numeric.js"></script><script>
+<p><button type="button" id="meterNext">値を切り替える</button></p><link rel="stylesheet" href="../src/numeric.css"><script src="../src/numeric.js"></script><script>
 NumParts.init(document);
 var vals=[{p:95,l:"進み具合 約95%",s:"今の値：約95%です。"},{p:40,l:"進み具合 約40%",s:"今の値：約40%です。"},{p:0,l:"進み具合 約0%",s:"今の値：約0%です。0%のときは棒は無く、文で分かります。"},{p:100,l:"進み具合 約100%",s:"今の値：約100%です。100%のときは棒がいっぱいになります。"}],i=0;
 document.getElementById("meterNext").addEventListener("click",function(){
