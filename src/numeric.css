@@ -73,4 +73,15 @@
   .numparts-reduced-motion .numparts-ring-disc,
   .numparts-reduced-motion .numparts-meter-fill,
   .numparts-reduced-motion .numparts-pulse{transition:none!important;animation:none!important}
+  /* 印刷時: 移り変わりと光りを止めます。リングの弧とメーターの棒は色をそのまま印刷します。
+     数字は、最後の値に落ち着いてから印刷してください（移り変わりの途中では前の値が見える場合があります）。 */
+  @media print{
+    .numparts-drum-strip{transition:none!important}
+    .numparts-flipdigit .numparts-flip-leaf{animation:none!important;visibility:hidden!important}
+    .numparts-flipdigit.is-flipping .numparts-flip-leaf-old,
+    .numparts-flipdigit.is-flipping .numparts-flip-leaf-new{animation:none!important}
+    .numparts-ring-disc{transition:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .numparts-meter-fill{transition:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .numparts-pulse{animation:none!important;box-shadow:none!important}
+  }
   /* ==== 共通断片として切り出せる範囲 ここまで ==== */

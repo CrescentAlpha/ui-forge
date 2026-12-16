@@ -40,6 +40,14 @@ button{font:inherit}
 <div id="lfSummary"></div>
 <div id="lfCount"></div>
 <div id="lfArea"></div>
+<h2>データが無い場合と、検索結果が無い場合の区別</h2>
+<p class="small">「データが無い」と「条件に合う検索結果が無い」は分けて出します。下のボタンを押すと、合わない文字で実際に探します。条件を外すボタンも一緒に出ます。</p>
+<p><button type="button" id="lfNoMatchBtn">合わない文字で探す</button>
+<span class="small" id="lfNoMatchNote" aria-live="polite">押すと、一覧の場所に「条件に合う項目はありませんでした」と、条件を外す操作が出ます。</span></p>
+<div class="uiparts-empty"><p><strong>データが無い場合の文</strong></p><p>項目はありません。まだ登録されていません。</p></div>
+<div class="uiparts-loading" aria-busy="true">読み込んでいます。一覧はまだ表示されていません。</div>
+<p><button type="button" class="uiparts-chip" disabled>読み直す（押せません）</button>
+<span class="small">押せない状態でも文字は読めます。印刷時は動きを止め、文字と枠線で読める形になります。</span></p>
 <h2>項目が空の範囲の例</h2>
 <div id="lf2Controls"><p><input type="search" id="lf2Search" placeholder="空の範囲で探す"></p></div>
 <div id="lf2Summary"></div><div id="lf2Area"></div>
@@ -67,6 +75,13 @@ UIPartsSharedV1.createListFilter({
 document.getElementById("lfReducedBtn").addEventListener("click",function(){
   var on=document.documentElement.classList.toggle("uiparts-reduced-motion");
   this.setAttribute("aria-pressed",String(on));
+});
+document.getElementById("lfNoMatchBtn").addEventListener("click",function(){
+  var input=document.getElementById("lfSearch");
+  input.value="そんざいしないことば";
+  input.dispatchEvent(new Event("input",{bubbles:true}));
+  document.getElementById("lfNoMatchNote").textContent="合わないため、一覧の場所に条件に合う項目が無い旨と、条件を外すボタンが出ています。";
+  document.getElementById("lfArea").scrollIntoView({block:"nearest"});
 });
 </script>
 </main><link rel="stylesheet" href="../../src/list-filter.css"></body></html>

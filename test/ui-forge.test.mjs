@@ -65,3 +65,47 @@ test("サンプルとチュートリアルが部品へ結び付いているこ�
     assert.ok(tutorial.includes(`samples/${page}.html`), `チュートリアルから ${page} へ辿れません`);
   }
 });
+
+test("印刷時と無効時の見た目が部品にあること", () => {
+  for (const name of ["src/base.css", "src/list-filter.css", "src/status.css", "src/numeric.css", "src/icons.css"]) {
+    assert.ok(read(name).includes("@media print"), `${name} に印刷時の指定がありません`);
+  }
+  for (const name of ["src/base.css", "src/list-filter.css", "src/icons.css"]) {
+    assert.ok(read(name).includes(":disabled"), `${name} に押せない状態の指定がありません`);
+  }
+  assert.ok(read("src/status.css").includes("@media print") && read("src/status.css").includes("-webkit-text-fill-color:currentColor"),
+    "状態表示の印刷時に文字が戻る指定がありません");
+});
+
+test("見本に失敗・読み込み中・空の区別・数値の端の値があること", () => {
+  assert.ok(read("docs/samples/status.html").includes("失敗する例"), "状態表示に失敗する例がありません");
+  assert.ok(read("docs/samples/status.html").includes("stFailBtn"), "状態表示に失敗を実行する操作がありません");
+  const lf = read("docs/samples/list-filter.html");
+  assert.ok(lf.includes("データが無い場合") && lf.includes("検索結果が無い場合"), "一覧でデータが無い場合と検索結果が無い場合が区別されていません");
+  assert.ok(lf.includes("合わない文字で探す"), "一覧で検索結果が無い状態を実際に作る操作がありません");
+  for (const page of ["cards", "table", "list-filter", "numeric-drum", "numeric-flip", "numeric-ring", "numeric-meter"]) {
+    assert.ok(read(`docs/samples/${page}.html`).includes("読み込んでいます") || read(`docs/samples/${page}.html`).includes("読み込み中の例"),
+      `${page} に読み込み中の例がありません`);
+  }
+  assert.ok(read("docs/samples/cards.html").includes("uibase-error"), "カードに失敗の表示がありません");
+  assert.ok(read("docs/samples/numeric-drum.html").includes('v:"0"'), "転がる数字に0の端の値がありません");
+  assert.ok(read("docs/samples/numeric-flip.html").includes('v:"0"'), "反転する数字に0の端の値がありません");
+  assert.ok(read("docs/samples/numeric-ring.html").includes("p:100"), "進捗リングに100%の端の値がありません");
+  assert.ok(read("docs/samples/numeric-meter.html").includes("p:100") && read("docs/samples/numeric-meter.html").includes("p:0"),
+    "横棒メーターに端の値がありません");
+  const tutorial = read("docs/tutorial.html");
+  for (const word of ["データが無い場合", "検索結果が無い場合", "読み込み中", "失敗した場合", "印刷時", "押せない状態"]) {
+    assert.ok(tutorial.includes(word), `チュートリアルに ${word} の案内がありません`);
+  }
+});
+
+test("サンプルが外部の資源を読み込まないこと", () => {
+  const pages = ["docs/index.html", "docs/tutorial.html",
+    ...["status", "list-filter", "cards", "table", "numeric-drum", "numeric-flip", "numeric-ring", "numeric-meter", "theme-palette", "icons"]
+      .map((p) => `docs/samples/${p}.html`)];
+  for (const page of pages) {
+    const body = read(page);
+    assert.ok(!/<(?:script|link|img)[^>]+(?:src|href)\s*=\s*["']https?:\/\//i.test(body), `${page} が外部の資源を読み込んでいます`);
+    assert.ok(!/url\(\s*["']?https?:\/\//i.test(body), `${page} が外部の資源を参照しています`);
+  }
+});

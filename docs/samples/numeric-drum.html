@@ -27,11 +27,12 @@ button{font:inherit}
 <p class="small">このページの色と速さは、ページ先頭の <code>:root</code> のサンプルテーマ（呼び出し側の例）で渡しています。部品側に固定色はありません。</p></div>
 
 <h2>転がる数字（ドラムロール）</h2>
+<p class="small" aria-busy="true">読み込み中の例：数字はまだ表示されていません。「読み込んでいます」と分かる文を置き、数字を推測で補いません。端の値として、0件も1桁の数字で表示します（下のボタンで切り替えられます）。印刷は、転がりが最後の数字に落ち着いてから行ってください。</p>
 <div><span class="numparts-drum" id="drumDemo" data-numparts-drum data-value="23" role="img" aria-label="集めた件数 23件"></span><span class="numparts-unit">件</span></div>
 <p class="small" id="drumState" aria-live="polite">今の値：23件です。</p>
 <p><button type="button" id="drumNext">次の数値に転がす</button></p><link rel="stylesheet" href="../../src/numeric.css"><script src="../../src/numeric.js"></script><script>
 NumParts.init(document);
-var vals=[{v:"23",l:"集めた件数 23件",s:"今の値：23件です。"},{v:"1075",l:"集めた件数 1075件",s:"今の値：1075件です。"},{v:"13",l:"集めた件数 13件",s:"今の値：13件です。"}],i=0;
+var vals=[{v:"23",l:"集めた件数 23件",s:"今の値：23件です。"},{v:"1075",l:"集めた件数 1075件",s:"今の値：1075件です。"},{v:"13",l:"集めた件数 13件",s:"今の値：13件です。"},{v:"0",l:"集めた件数 0件",s:"今の値：0件です。0件も1桁で表示されます。"}],i=0;
 document.getElementById("drumNext").addEventListener("click",function(){
   i=(i+1)%vals.length; NumParts.setDrum(document.getElementById("drumDemo"),vals[i].v,vals[i].l);
   document.getElementById("drumState").textContent=vals[i].s;

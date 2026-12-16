@@ -93,6 +93,25 @@ th,td{border:1px solid #cccccc;padding:6px 10px;text-align:left;vertical-align:t
 <p>各サンプルには「動きを止める設定を真似る」ボタンがあり、この扱いを確認できます。</p>
 <p>動く例: <a href="samples/status.html">状態表示</a>、<a href="samples/numeric-drum.html">転がる数字</a>、<a href="samples/icons.html">アイコンの変形</a> など（各サンプルのボタン）</p>
 
+<h3>4.1 空・読み込み中・失敗の使い分け</h3>
+<p>部品は、値を作りません。呼び出し側は、次の状態を分けて文を渡してください。数字や項目を推測で補ってはいけません。</p>
+<table>
+<tr><th>状態</th><th>見せ方の例</th></tr>
+<tr><td>データが無い場合</td><td>「項目はありません。まだ登録されていません。」のように、登録自体が無いことが分かる文にします。</td></tr>
+<tr><td>検索結果が無い場合</td><td>「条件に合う項目はありませんでした。」に、条件を外す操作を添えます。データが無いわけではないことが分かるようにします。</td></tr>
+<tr><td>読み込み中の場合</td><td>「読み込んでいます。値はまだ表示されていません。」と文で示し、親の要素に <code>aria-busy="true"</code> を付けます。数字は入れません。</td></tr>
+<tr><td>失敗した場合</td><td>「うまくできませんでした。もう一度お試しください。」と文で示し、もう一度試せる操作を近くに置きます。土台部品では <code>.uibase-error</code>、一覧部品では <code>.uiparts-empty</code> の形を使えます。</td></tr>
+</table>
+<p>数値の端の値も、呼び出し側がそのまま渡せます。0件は1桁の0で表示し、進捗の0%は円弧や棒が無く数字と文で、100%は円弧や棒がいっぱいの形で分かります。100を超える値や0未満の値は、0から100の範囲に寄せて表示します。</p>
+<p>動く例: <a href="samples/list-filter.html">検索・絞り込み・開閉の連動</a>、<a href="samples/cards.html">進捗カード</a>、<a href="samples/status.html">状態表示（失敗する例）</a>、<a href="samples/numeric-ring.html">進捗リング</a>、<a href="samples/numeric-meter.html">横棒メーター</a></p>
+
+<h3>4.2 印刷時と、押せない（無効な）状態の案内</h3>
+<ul>
+<li>印刷時: 部品のCSSは、動き・影・光の流れを止めます。状態表示は、背景で文字を透かす表現をやめ、文字をそのまま読める色に戻します。横棒メーターと棒グラフの色は、そのまま印刷する設定にしています。数値の移り変わりは、最後の値に落ち着いてから印刷してください。</li>
+<li>押せない状態: ボタンや入力欄を <code>disabled</code> にしても、文字が読める薄さに留めます。操作だけを止め、情報を消しません。処理中だけ押せなくする場合は、その間も何をしているか文で分かるようにしてください。</li>
+</ul>
+<p>動く例: <a href="samples/cards.html">進捗カード（押せないボタン）</a>、<a href="samples/icons.html">アイコンの変形（押せないボタン）</a>、<a href="samples/status.html">状態表示（印刷時の文字）</a> など</p>
+
 <h2>5. 公開の形</h2>
 <p>サンプル集は静的なHTMLのまま公開できる構成です（<code>docs/</code> の下に置き、<code>docs/index.html</code> が入口です）。公開の設定手順と、非公開リポジトリでの判断材料は <a href="PUBLISHING.md">PUBLISHING.md</a> にまとめています。</p>
 </main></body></html>

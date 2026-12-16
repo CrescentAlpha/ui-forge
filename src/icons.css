@@ -22,3 +22,10 @@ details:not([open]) .uiicon-chev{transform:rotate(-90deg)}
 .uiicon-reduced-motion .uiicon-play-path,
 .uiicon-reduced-motion .uiicon-check-path,
 .uiicon-reduced-motion .uiicon-chev{transition:none!important}
+/* 押せない状態でも、印と文字は読める薄さに留めます */
+.uiicon-btn:disabled{opacity:.55;cursor:not-allowed}
+.uiicon-btn:disabled:hover{opacity:.55}
+/* 印刷時: 移り変わりを止め、最終の形をそのまま出します */
+@media print{
+  .uiicon-play-path,.uiicon-check-path,.uiicon-chev{transition:none!important}
+}

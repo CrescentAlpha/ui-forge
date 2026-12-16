@@ -117,6 +117,15 @@
   margin:10px 0;
   color:var(--uiparts-warn-text,inherit);
 }
+/* 読み込み中の知らせ（値はまだ無いことを文で示し、一覧を推測で補いません） */
+.uiparts-loading{
+  background:var(--uiparts-surface-alt,transparent);
+  border:1px solid var(--uiparts-border,currentColor);
+  border-radius:var(--uiparts-radius,8px);
+  padding:12px 16px;
+  margin:10px 0;
+  color:var(--uiparts-muted,inherit);
+}
 .uiparts-empty button{
   font:inherit;
   font-size:var(--uiparts-font-size,14px);
@@ -146,4 +155,17 @@
 .uiparts-reduced-motion.uiparts-group{
   animation:none !important;
   transition:none !important;
+}
+
+/* 押せない・選べない状態でも、文字は読める薄さに留めます（操作だけを止め、情報を消しません） */
+.uiparts-controls button:disabled,.uiparts-chip:disabled,
+.uiparts-controls input:disabled,.uiparts-controls select:disabled,
+.uiparts-empty button:disabled{opacity:.55;cursor:not-allowed}
+.uiparts-controls button:disabled:hover,.uiparts-chip:disabled:hover{opacity:.55}
+
+/* 印刷時: 動きを止め、文字と枠線で読める形にします */
+@media print{
+  .uiparts-controls,.uiparts-group,.uiparts-summarybar,.uiparts-empty,.uiparts-loading{break-inside:avoid}
+  .uiparts-controls,.uiparts-controls *,
+  .uiparts-group,.uiparts-group *{animation:none !important;transition:none !important}
 }
