@@ -47,6 +47,8 @@ diagram-forge と同じ分担です。
 npm test
 ```
 
+部品の原本は `src/` です。公開範囲（`docs/`）からも読めるよう、公開用の複製を `docs/src/` に置いています。`src/` を変更したら `npm run sync:docs-parts` で複製を同期してください（詳細は `docs/PUBLISHING.md`）。
+
 ## ライセンス
 
 MIT（`LICENSE` 参照）。部品の出所と帰属表示は `NOTICE.md` にまとめています。

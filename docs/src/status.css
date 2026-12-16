@@ -1,0 +1,39 @@
+/* ui-forge 部品: 状態表示（考え中・作業中・完了・失敗と、文字の上を流れる光）。
+   出所: 統合デモv8 の状態表示の形（8マスの点滅と光の流れ）を、呼び出し側が色を渡す部品に切り直したもの。
+   色は --uiparts-status-* のCSS変数で呼び出し側が渡します。この部品は色の値を直接持ちません。
+   光の速さも --uiparts-shimmer-duration で渡します。無いときは光の流れは動きません。
+   動きを止める設定では、光の流れは止まり、状態は文字で分かります。 */
+.uistatus-line{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;
+  font-size:var(--uiparts-font-size,16px);font-weight:700;color:var(--uiparts-muted,inherit)}
+.uistatus-detail{font-size:var(--uiparts-small-size,12px);color:var(--uiparts-muted,inherit);margin-top:4px}
+.uistatus-is-thinking{--uistatus-base:var(--uiparts-status-thinking,inherit);--uistatus-glow:var(--uiparts-status-thinking-glow,var(--uiparts-status-thinking,transparent));color:var(--uiparts-status-thinking,inherit)}
+.uistatus-is-working{--uistatus-base:var(--uiparts-status-working,inherit);--uistatus-glow:var(--uiparts-status-working-glow,var(--uiparts-status-working,transparent));color:var(--uiparts-status-working,inherit)}
+.uistatus-is-done{color:var(--uiparts-muted,inherit);font-weight:400}
+.uistatus-is-error{color:var(--uiparts-status-error,inherit)}
+/* 光の流れ: 状態文の文字の上を明るい帯が横切ります。完了後には付けません。 */
+.uistatus-is-thinking .uistatus-text,.uistatus-is-working .uistatus-text{
+  background-image:linear-gradient(100deg,var(--uistatus-base) 40%,var(--uistatus-glow) 50%,var(--uistatus-base) 60%);
+  background-size:200% 100%;-webkit-background-clip:text;background-clip:text;
+  color:transparent;-webkit-text-fill-color:transparent;
+  animation:uistatus-shimmer var(--uiparts-shimmer-duration,0s) linear infinite}
+@keyframes uistatus-shimmer{from{background-position:180% 0}to{background-position:-30% 0}}
+/* 主表示: 1セルを2列×4行の8マスで描き、点いたマスだけ色を付けます */
+.uistatus-octant{display:inline-grid;grid-template-columns:repeat(2,7px);grid-template-rows:repeat(4,6px);width:14px;height:24px;flex:none}
+.uistatus-octant i{display:block;background:transparent}
+.uistatus-octant i.on{background:currentColor}
+.uistatus-static{font-size:15px;line-height:1;flex:none}
+.uistatus-ref{font-size:var(--uiparts-small-size,12px);color:var(--uiparts-muted,inherit);margin-top:6px}
+.uistatus-ref-glyph{font-family:ui-monospace,Consolas,monospace;font-size:14px;margin-left:6px;opacity:.55}
+@media (prefers-reduced-motion: reduce){
+  .uistatus-is-thinking .uistatus-text,.uistatus-is-working .uistatus-text{
+    animation:none;background-image:none;color:inherit;-webkit-text-fill-color:currentColor}
+}
+.uistatus-reduced-motion .uistatus-text{animation:none;background-image:none;color:inherit;-webkit-text-fill-color:currentColor}
+/* 読み直しなど、処理中に押せないボタンでも文字は読める薄さに留めます */
+.uistatus-line button:disabled{opacity:.55;cursor:not-allowed}
+/* 印刷時: 光の流れ（背景で文字を透かす表現）を止め、文字をそのまま読める色に戻します */
+@media print{
+  .uistatus-is-thinking .uistatus-text,.uistatus-is-working .uistatus-text{
+    animation:none;background-image:none;color:inherit;-webkit-text-fill-color:currentColor}
+  .uistatus-line{break-inside:avoid}
+}
