@@ -42,6 +42,14 @@ button{font:inherit}
 <div class="uistatus-line uistatus-is-working"><span class="uistatus-text">作業中 · 控えを作っています · 1.2s</span></div>
 <div class="uistatus-line uistatus-is-done"><span class="uistatus-text">この画面 · サンプルの数字 · 2.1s</span></div>
 <div class="uistatus-line uistatus-is-error"><span class="uistatus-text">うまくできませんでした。もう一度お試しください。</span></div>
+<h2>失敗する例（エラー状態の表示）</h2>
+<p class="small">「失敗する読み込みを真似る」を押すと、作業の途中で失敗します。エラー状態の文と、もう一度試せること（読み直しボタンが再び押せること）が分かります。読み直しボタンは、処理の間だけ押せなくなりますが、文字は読める薄さに留まります。</p>
+<div class="uistatus-line" id="stFailLine" role="status" aria-live="polite">
+  <span class="uistatus-text" id="stFailText">失敗の例は、まだ実行されていません。</span>
+  <button type="button" id="stFailBtn">失敗する読み込みを真似る</button>
+</div>
+<div class="uistatus-detail" id="stFailDetail"></div>
+<p class="small">印刷時は光の流れを止め、状態の文字をそのまま読める色に戻します。</p>
 
 </main>
 <link rel="stylesheet" href="../../src/status.css">
@@ -61,4 +69,12 @@ document.getElementById("stReducedBtn").addEventListener("click",function(){
   this.setAttribute("aria-pressed",String(on));
 });
 st.run();
+var stFail = UIStatus.createStatus({
+  line:"stFailLine", text:"stFailText", detail:"stFailDetail", refreshButton:"stFailBtn",
+  texts:{thinking:"考え中",working:"作業中",error:"うまくできませんでした。もう一度お試しください。"},
+  doneLine:["この画面","サンプルの数字"],
+  steps:[
+    {phase:"working",label:"控えを作っています",run:function(){throw new Error("サンプルの失敗です");}}
+  ]
+});
 </script></body></html>

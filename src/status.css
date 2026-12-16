@@ -29,3 +29,11 @@
     animation:none;background-image:none;color:inherit;-webkit-text-fill-color:currentColor}
 }
 .uistatus-reduced-motion .uistatus-text{animation:none;background-image:none;color:inherit;-webkit-text-fill-color:currentColor}
+/* 読み直しなど、処理中に押せないボタンでも文字は読める薄さに留めます */
+.uistatus-line button:disabled{opacity:.55;cursor:not-allowed}
+/* 印刷時: 光の流れ（背景で文字を透かす表現）を止め、文字をそのまま読める色に戻します */
+@media print{
+  .uistatus-is-thinking .uistatus-text,.uistatus-is-working .uistatus-text{
+    animation:none;background-image:none;color:inherit;-webkit-text-fill-color:currentColor}
+  .uistatus-line{break-inside:avoid}
+}

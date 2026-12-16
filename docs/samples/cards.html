@@ -35,6 +35,12 @@ button{font:inherit}
 <div class="uibase uibase-cards">
   <div class="uibase-card"><div class="uibase-card-label">集めた件数</div><div class="uibase-card-value">0件</div><div class="uibase-card-note">項目はありません。まだ集まっていません。</div></div>
 </div>
-<p class="small">カードの中身（名前・値・説明）は呼び出し側が渡します。部品は数字を推測して補いません。</p>
+<h2>読み込み中の例</h2>
+<div class="uibase uibase-loading" aria-busy="true">読み込んでいます。値はまだ表示されていません。</div>
+<h2>失敗したときの例</h2>
+<div class="uibase uibase-error" role="alert">読み込みできませんでした。もう一度お試しください。</div>
+<p><button type="button" class="uibase-btn" disabled>読み直す（押せません）</button>
+<span class="small">押せない状態でも文字は読めます。失敗のときは、もう一度試せる操作を近くに置いてください。</span></p>
+<p class="small">印刷時は、動きと影を止め、文字と枠線で読める形になります。カードの中身（名前・値・説明）は呼び出し側が渡します。部品は数字を推測して補いません。</p>
 
 </main><link rel="stylesheet" href="../../src/base.css"></body></html>

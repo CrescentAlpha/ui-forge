@@ -27,13 +27,14 @@ button{font:inherit}
 <p class="small">このページの色と速さは、ページ先頭の <code>:root</code> のサンプルテーマ（呼び出し側の例）で渡しています。部品側に固定色はありません。</p></div>
 
 <h2>進捗リング</h2>
+<p class="small" aria-busy="true">読み込み中の例：数字はまだ表示されていません。端の値は、0%（円弧は無く、数字で分かります）と100%（円弧がいっぱいになります）です。下のボタンで切り替えられます。100を超える値や0未満の値は、0から100の範囲に寄せて表示します。</p>
 <div class="numparts-ringwrap" id="ringDemo" data-numparts-ring data-percent="95" role="img" aria-label="進み具合 約95%">
 <span class="numparts-ring-disc" aria-hidden="true"></span>
 <span class="numparts-ring-center" aria-hidden="true"><span class="numparts-ring-center-value" id="ringCenter">95%</span><span class="numparts-ring-center-label">進み具合</span></span></div>
 <p class="small" id="ringState" aria-live="polite">今の値：約95%です。</p>
 <p><button type="button" id="ringNext">値を切り替える</button></p><link rel="stylesheet" href="../../src/numeric.css"><script src="../../src/numeric.js"></script><script>
 NumParts.init(document);
-var vals=[{p:95,l:"進み具合 約95%",s:"今の値：約95%です。"},{p:40,l:"進み具合 約40%",s:"今の値：約40%です。"},{p:0,l:"進み具合 約0%",s:"今の値：約0%です。"}],i=0;
+var vals=[{p:95,l:"進み具合 約95%",s:"今の値：約95%です。"},{p:40,l:"進み具合 約40%",s:"今の値：約40%です。"},{p:0,l:"進み具合 約0%",s:"今の値：約0%です。0%のときは円弧は無く、数字で分かります。"},{p:100,l:"進み具合 約100%",s:"今の値：約100%です。100%のときは円弧がいっぱいになります。"}],i=0;
 document.getElementById("ringNext").addEventListener("click",function(){
   i=(i+1)%vals.length; NumParts.setRing(document.getElementById("ringDemo"),vals[i].p,vals[i].l);
   document.getElementById("ringState").textContent=vals[i].s;
