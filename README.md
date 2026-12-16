@@ -31,6 +31,7 @@
 | 数値の動き | `src/numeric.js` / `src/numeric.css` | 転がる数字・反転する数字・進捗の円弧・横棒メーター |
 | 状態表示 | `src/status.js` / `src/status.css` | 考え中・作業中・完了・失敗と、文字の上を流れる光 |
 | 形が変わるアイコン | `src/icons.css` | 再生と一時停止、点と完了の印、開閉の矢印 |
+| 判断待ちの一覧 | `src/decision-pending.css` | 区分ごとの見出し、各項目の内容・理由・状態・出典。期限の設定なし・回答はまだありません・未照合を、数字の0や完了のように見せない形 |
 
 ## Amatsugumi側のAdapterとの境界
 

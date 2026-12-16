@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>判断待ちの一覧 — ui-forge サンプル</title>
+<style>:root{
+  --uiparts-surface:#ffffff;--uiparts-surface-alt:#f4f5f8;--uiparts-text:#333333;--uiparts-strong:#1a1a1a;
+  --uiparts-muted:#666666;--uiparts-border:#cccccc;--uiparts-input-border:#767676;
+  --uiparts-accent:#0017c1;--uiparts-accent2:#115a36;--uiparts-accent-bg:#e8f1fe;--uiparts-accent-border:#c5d7fb;
+  --uiparts-on-accent:#ffffff;--uiparts-warn-bg:#fbf5e0;--uiparts-warn-border:#ffe380;--uiparts-warn-text:#7a5a00;
+  --uiparts-warn-solid:#b58900;--uiparts-status-thinking:#666666;--uiparts-status-thinking-glow:#b5b5b5;
+  --uiparts-status-working:#0017c1;--uiparts-status-working-glow:#7d9bff;--uiparts-status-error:#ce0000;
+  --uiparts-shimmer-duration:1.2s;--uiparts-roll-duration:650ms;--uiparts-flip-duration:600ms;
+  --uiparts-ring-duration:600ms;--uiparts-center-count-duration:600ms;--uiparts-meter-duration:450ms;
+  --uiparts-pulse-duration:900ms;--uiparts-easing:ease-out;--uiparts-icon-duration:180ms;
+  --uiparts-font-size:15px;--uiparts-small-size:12px;--uiparts-font:"Yu Gothic","Hiragino Sans",sans-serif;
+}
+body{margin:0;background:#f8f8fb;color:#333333;font-family:"Yu Gothic","Hiragino Sans",sans-serif;line-height:1.65}
+main{max-width:960px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:24px}h2{font-size:18px;margin-top:34px}h3{font-size:16px;margin-top:22px}
+.small{font-size:12.5px;color:#666666}
+.partlinks{background:#ffffff;border:1px solid #cccccc;border-radius:8px;padding:10px 14px;margin:14px 0;font-size:13.5px}
+button{font:inherit}
+</style></head><body><main>
+<p><a href="../index.html">サンプル一覧へ戻る</a> ／ <a href="../tutorial.html">使い方チュートリアル</a></p>
+<h1>判断待ちの一覧</h1>
+<div class="partlinks"><strong>対応する部品</strong><ul><li><a href="https://github.com/CrescentAlpha/ui-forge/blob/main/src/decision-pending.css">https://github.com/CrescentAlpha/ui-forge/blob/main/src/decision-pending.css</a>（リポジトリで開く） / 相対パス <code>../../src/decision-pending.css</code></li></ul>
+<p class="small">このページの色と速さは、ページ先頭の <code>:root</code> のサンプルテーマ（呼び出し側の例）で渡しています。部品側に固定色はありません。</p></div>
+
+<p>このページは合成データ（見本のために作った架空の項目）の例です。実際の業務データは含まれていません。区分の見出し、項目の内容・理由・状態・出典は、すべて呼び出し側が渡します。部品は状態や件数を推測して補いません。</p>
+<p>値が無いものは、数字の0や「完了」のように見せません。期限が無ければ「期限の設定なし」、回答が無ければ「まだありません」、出典との照合が済んでいなければ「未照合」と、言葉のまま渡してください。</p>
+
+<h2>状態の見せ方の例</h2>
+<p class="small">状態の文は呼び出し側が決めて渡します。色だけに頼らず、文そのもので分かります。操作そのものを許可するかどうかは、この一覧とは別に確認してください。</p>
+<div class="uipending"><div class="uipending-tablewrap"><table class="uipending-table">
+<caption>状態の呼び方（例）</caption>
+<tr><th>状態の文（例）</th><th>意味</th></tr>
+<tr><td><span class="uipending-status uipending-status-waiting">判断待ち（未回答）</span></td><td>問いを作りましたが、回答がまだ無い項目です。</td></tr>
+<tr><td><span class="uipending-status uipending-status-waiting">回答あり・決める側の確認待ち</span></td><td>回答はありますが、採用するかどうかを決める側の確認がまだ終わっていません。</td></tr>
+<tr><td><span class="uipending-status uipending-status-held">保留中（条件：相手の確認が終わったら再開します）</span></td><td>いったん止めていて、書かれた条件がそろったら再開する項目です。</td></tr>
+<tr><td><span class="uipending-status uipending-status-done">採用済み</span></td><td>進めることを決める側が採用すると記録した状態です。回答自体は履歴に残ります。</td></tr>
+<tr><td><span class="uipending-status">不採用</span></td><td>採用しないと記録した状態です。回答自体は履歴に残ります。</td></tr>
+<tr><td><span class="uipending-status uipending-status-recorded">測定として記録済み</span></td><td>本人の判定をそのまま記録した状態です。この区分では、採用・不採用の確認は付けません。</td></tr>
+<tr><td><span class="uipending-status">番号付けだけ（問い未設定）</span></td><td>既存の記録に番号だけを付けた項目です。新しい問いを作ったわけではないため、判断待ちの件数には数えません。</td></tr>
+</table></div></div>
+
+<h2>通常の例</h2>
+<div class="uipending">
+<div class="uipending-head">判断待ち5件<span class="uipending-head-note">番号付けだけの1件と、測定として記録済みの1件は、上の件数には含みません。</span></div>
+
+<h3 class="uipending-group-title">区分1．利用者本人が答える必要があるもの（判断待ち2件）</h3>
+<p class="uipending-group-note">本人以外が代わりに答えても、この区分は完了にはなりません。</p>
+<div class="uipending-tablewrap"><table class="uipending-table">
+<caption>区分1の項目</caption>
+<tr><th>項目</th><th>内容</th><th>なぜ判断が要るのか</th><th>現在の状態</th><th>出典</th></tr>
+<tr><td class="uipending-item">新しい共有先を追加してよいか答える</td>
+<td>外部のかたと資料を共有する前に、追加する相手と共有の範囲を確認します。</td>
+<td>共有の相手が広がると、見られる範囲が変わるため、本人の確認が必要です。</td>
+<td><span class="uipending-status uipending-status-waiting">判断待ち（未回答）</span>
+<span class="uipending-detail"><span class="uipending-detail-label">期限：</span><span class="uipending-missing">期限の設定なし</span></span>
+<span class="uipending-detail"><span class="uipending-detail-label">回答：</span>まだありません</span>
+<span class="uipending-detail"><span class="uipending-detail-label">出典との照合：</span><span class="uipending-missing">未照合</span>（まだ済んでいません）</span></td>
+<td class="uipending-source">見本の記録A（合成データ）</td></tr>
+<tr><td class="uipending-item">取り消せない操作をしてよいか答える</td>
+<td>元に戻せない削除を行うかどうかの確認です。</td>
+<td>操作を取り消せないため、本人に内容を確認してもらう必要があります。</td>
+<td><span class="uipending-status uipending-status-waiting">判断待ち（未回答）</span>
+<span class="uipending-detail"><span class="uipending-detail-label">期限：</span>2026年12月20日まで</span>
+<span class="uipending-detail"><span class="uipending-detail-label">回答：</span>まだありません</span>
+<span class="uipending-detail"><span class="uipending-detail-label">出典との照合：</span>照合済み</span></td>
+<td class="uipending-source">見本の記録B（合成データ）</td></tr>
+</table></div>
+
+<h3 class="uipending-group-title">区分2．作業を担当する側で決められるもの（判断待ち2件）</h3>
+<p class="uipending-group-note">担当する側が答え、決める側が確認してから次へ進みます。</p>
+<div class="uipending-tablewrap"><table class="uipending-table">
+<caption>区分2の項目</caption>
+<tr><th>項目</th><th>内容</th><th>なぜ判断が要るのか</th><th>現在の状態</th><th>出典</th></tr>
+<tr><td class="uipending-item">次に着手する作業の順序を決める</td>
+<td>待ち時間の少ない作業から始めるか、影響の大きい作業から始めるかを決めます。</td>
+<td>順序が決まらないと、次の作業に移れません。</td>
+<td><span class="uipending-status uipending-status-waiting">回答あり・決める側の確認待ち</span>
+<span class="uipending-detail"><span class="uipending-detail-label">期限：</span><span class="uipending-missing">期限の設定なし</span></span>
+<span class="uipending-detail"><span class="uipending-detail-label">回答：</span>1回あります</span>
+<span class="uipending-detail"><span class="uipending-detail-label">出典との照合：</span>照合済み</span></td>
+<td class="uipending-source">見本の記録C（合成データ）</td></tr>
+<tr><td class="uipending-item">進め方を変えて続けるか決める</td>
+<td>いまの進め方を変えるか、そのまま続けるかを決めます。</td>
+<td>相手の確認が終わるまで進められないため、再開の条件を先に決めておく必要があります。</td>
+<td><span class="uipending-status uipending-status-held">保留中（条件：相手の確認が終わったら再開します）</span>
+<span class="uipending-detail"><span class="uipending-detail-label">期限：</span><span class="uipending-missing">期限の設定なし</span></span>
+<span class="uipending-detail"><span class="uipending-detail-label">回答：</span>1回あります</span>
+<span class="uipending-detail"><span class="uipending-detail-label">出典との照合：</span><span class="uipending-missing">未照合</span>（まだ済んでいません）</span></td>
+<td class="uipending-source">見本の記録D（合成データ）</td></tr>
+</table></div>
+
+<h3 class="uipending-group-title">区分3．本人の判定そのものが測定の対象になるもの（判断待ち1件・記録済み1件）</h3>
+<p class="uipending-group-note">この区分では、判定を記録した時点で記録済みとし、採用・不採用の確認は付けません。</p>
+<div class="uipending-tablewrap"><table class="uipending-table">
+<caption>区分3の項目</caption>
+<tr><th>項目</th><th>内容</th><th>なぜ判断が要るのか</th><th>現在の状態</th><th>出典</th></tr>
+<tr><td class="uipending-item">見本の回答が合っていたかを判定する</td>
+<td>見本として提示した候補が合っていたかどうかを判定します。</td>
+<td>判定できるのは本人だけで、代わりに判定はできません。</td>
+<td><span class="uipending-status uipending-status-waiting">判断待ち（未回答）</span>
+<span class="uipending-detail"><span class="uipending-detail-label">期限：</span><span class="uipending-missing">期限の設定なし</span></span>
+<span class="uipending-detail"><span class="uipending-detail-label">回答：</span>まだありません</span>
+<span class="uipending-detail"><span class="uipending-detail-label">出典との照合：</span>照合済み</span></td>
+<td class="uipending-source">見本の記録E（合成データ）</td></tr>
+<tr><td class="uipending-item">見本の回答が合っていたかを判定する（記録済み）</td>
+<td>提示した候補について、本人が判定して記録したものです。</td>
+<td>判定の記録そのものが測定に使われるため、代わりに判定はできません。</td>
+<td><span class="uipending-status uipending-status-recorded">測定として記録済み</span>
+<span class="uipending-detail"><span class="uipending-detail-label">期限：</span><span class="uipending-missing">期限の設定なし</span></span>
+<span class="uipending-detail"><span class="uipending-detail-label">回答：</span>1回あります</span>
+<span class="uipending-detail"><span class="uipending-detail-label">出典との照合：</span>照合済み</span></td>
+<td class="uipending-source">見本の記録F（合成データ）</td></tr>
+</table></div>
+</div>
+
+<h2>番号付けだけの例</h2>
+<p class="small">既存の記録に番号だけを付けた項目は、判断待ちの件数には数えず、分けて示します。</p>
+<div class="uipending"><div class="uipending-tablewrap"><table class="uipending-table">
+<caption>番号付けだけの項目</caption>
+<tr><th>項目</th><th>内容</th><th>なぜ判断が要るのか</th><th>現在の状態</th><th>出典</th></tr>
+<tr><td class="uipending-item">既存の記録に番号を付けただけの項目</td>
+<td>もとからあった記録に、後から番号を付けたものです。問い自体はまだ設定されていません。</td>
+<td>新しい判断が生まれたわけではないため、判断待ちには数えません。</td>
+<td><span class="uipending-status">番号付けだけ（問い未設定）</span>
+<span class="uipending-detail"><span class="uipending-detail-label">期限：</span><span class="uipending-missing">期限の設定なし</span></span>
+<span class="uipending-detail"><span class="uipending-detail-label">回答：</span>まだありません</span>
+<span class="uipending-detail"><span class="uipending-detail-label">出典との照合：</span><span class="uipending-missing">未照合</span>（まだ済んでいません）</span></td>
+<td class="uipending-source">見本の記録G（合成データ）</td></tr>
+</table></div></div>
+
+<h2>項目が無いときの例</h2>
+<div class="uipending"><div class="uipending-empty">項目はありません。まだ登録されていません。</div></div>
+
+<h2>読み込み中の例</h2>
+<div class="uipending"><div class="uipending-loading" aria-busy="true">読み込んでいます。値はまだ表示されていません。</div></div>
+
+<h2>失敗したときの例</h2>
+<div class="uipending">
+<div class="uipending-error" role="alert">読み込みできませんでした。もう一度お試しください。</div>
+<p><button type="button" class="uipending-btn" disabled>読み直す（押せません）</button>
+<span class="small">押せない状態でも文字は読めます。印刷時は、動きを止め、文字と枠線で読める形になります。</span></p>
+</div>
+<p class="small">表を作る計算と状態の判定は呼び出し側の仕事です。部品は見た目だけを持ちます。値が無いことを、数字や完了のように見せない文を渡してください。</p>
+
+</main><link rel="stylesheet" href="../../src/decision-pending.css"></body></html>
