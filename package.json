@@ -12,7 +12,8 @@
     "./numeric.css": "./src/numeric.css",
     "./status": "./src/status.js",
     "./status.css": "./src/status.css",
-    "./icons.css": "./src/icons.css"
+    "./icons.css": "./src/icons.css",
+    "./decision-pending.css": "./src/decision-pending.css"
   },
   "scripts": {
     "test": "node --test test/",
