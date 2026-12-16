@@ -54,23 +54,23 @@ test("状態表示: 所要時間の書式", () => {
 
 test("サンプルとチュートリアルが部品へ結び付いていること", () => {
   const index = read("docs/index.html");
-  for (const page of ["status", "list-filter", "cards", "table", "numeric-drum", "numeric-flip", "numeric-ring", "numeric-meter", "theme-palette", "icons"]) {
+  for (const page of ["status", "list-filter", "cards", "table", "numeric-drum", "numeric-flip", "numeric-ring", "numeric-meter", "theme-palette", "icons", "decision-pending"]) {
     assert.ok(index.includes(`samples/${page}.html`), `一覧に ${page} がありません`);
     const body = read(`docs/samples/${page}.html`);
     assert.ok(body.includes("blob/main/src/"), `${page} から部品コードへ辿れません`);
     assert.ok(body.includes("../index.html"), `${page} から一覧へ戻れません`);
   }
   const tutorial = read("docs/tutorial.html");
-  for (const page of ["status", "list-filter", "cards", "table", "numeric-drum", "numeric-flip", "numeric-ring", "numeric-meter", "theme-palette", "icons"]) {
+  for (const page of ["status", "list-filter", "cards", "table", "numeric-drum", "numeric-flip", "numeric-ring", "numeric-meter", "theme-palette", "icons", "decision-pending"]) {
     assert.ok(tutorial.includes(`samples/${page}.html`), `チュートリアルから ${page} へ辿れません`);
   }
 });
 
 test("印刷時と無効時の見た目が部品にあること", () => {
-  for (const name of ["src/base.css", "src/list-filter.css", "src/status.css", "src/numeric.css", "src/icons.css"]) {
+  for (const name of ["src/base.css", "src/list-filter.css", "src/status.css", "src/numeric.css", "src/icons.css", "src/decision-pending.css"]) {
     assert.ok(read(name).includes("@media print"), `${name} に印刷時の指定がありません`);
   }
-  for (const name of ["src/base.css", "src/list-filter.css", "src/icons.css"]) {
+  for (const name of ["src/base.css", "src/list-filter.css", "src/icons.css", "src/decision-pending.css"]) {
     assert.ok(read(name).includes(":disabled"), `${name} に押せない状態の指定がありません`);
   }
   assert.ok(read("src/status.css").includes("@media print") && read("src/status.css").includes("-webkit-text-fill-color:currentColor"),
@@ -101,11 +101,40 @@ test("見本に失敗・読み込み中・空の区別・数値の端の値が�
 
 test("サンプルが外部の資源を読み込まないこと", () => {
   const pages = ["docs/index.html", "docs/tutorial.html",
-    ...["status", "list-filter", "cards", "table", "numeric-drum", "numeric-flip", "numeric-ring", "numeric-meter", "theme-palette", "icons"]
+    ...["status", "list-filter", "cards", "table", "numeric-drum", "numeric-flip", "numeric-ring", "numeric-meter", "theme-palette", "icons", "decision-pending"]
       .map((p) => `docs/samples/${p}.html`)];
   for (const page of pages) {
     const body = read(page);
     assert.ok(!/<(?:script|link|img)[^>]+(?:src|href)\s*=\s*["']https?:\/\//i.test(body), `${page} が外部の資源を読み込んでいます`);
     assert.ok(!/url\(\s*["']?https?:\/\//i.test(body), `${page} が外部の資源を参照しています`);
   }
+});
+
+test("判断待ちの一覧: 区分・内容・理由・状態・出典と、欠けた値の見せ方があること", () => {
+  const body = read("docs/samples/decision-pending.html");
+  const css = read("src/decision-pending.css");
+  for (const word of ["区分1．利用者本人が答える必要があるもの", "区分2．作業を担当する側で決められるもの", "区分3．本人の判定そのものが測定の対象になるもの"]) {
+    assert.ok(body.includes(word), `区分の見出し ${word} がありません`);
+  }
+  for (const word of ["内容", "なぜ判断が要るのか", "現在の状態", "出典", "判断待ち（未回答）", "回答あり・決める側の確認待ち", "保留中", "測定として記録済み", "番号付けだけ（問い未設定）"]) {
+    assert.ok(body.includes(word), `判断待ちの一覧に ${word} がありません`);
+  }
+  // 欠けた値は「0件」や「完了」ではなく言葉で示すこと
+  for (const word of ["期限の設定なし", "まだありません", "未照合"]) {
+    assert.ok(body.includes(word), `欠けた値の見せ方 ${word} がありません`);
+    assert.ok(css.includes("uipending-missing"), "欠けた値の印の指定が部品にありません");
+  }
+  assert.ok(body.includes("合成データ"), "見本が合成データであることが書かれていません");
+  assert.ok(body.includes("判断待ちの件数には含みません") || body.includes("判断待ちの件数には数えません"), "番号付けだけの項目を件数から分ける説明がありません");
+  // 本番の識別子や社内向けの言い回しを合成データの見本に持ち込まないこと
+  for (const word of ["tower", "D-2026", "C5-0", "司令塔", "委任", "台帳"]) {
+    assert.ok(!body.includes(word), `見本に固有名詞 ${word} が含まれています`);
+    assert.ok(!css.includes(word), `部品に固有名詞 ${word} が含まれています`);
+  }
+  // 空・読み込み中・失敗と、押せない状態の例があること
+  for (const word of ["項目はありません。まだ登録されていません。", "読み込んでいます。値はまだ表示されていません。", "読み込みできませんでした。もう一度お試しください。"]) {
+    assert.ok(body.includes(word), `判断待ちの一覧に ${word} の例がありません`);
+  }
+  assert.ok(body.includes("disabled"), "押せない状態の例がありません");
+  assert.ok(css.includes(":disabled"), "部品に押せない状態の指定がありません");
 });
